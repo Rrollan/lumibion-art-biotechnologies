@@ -54,7 +54,7 @@ function researchJourney() {
             <img src="./assets/illustrations/wheat-seedlings.webp" alt="" width="1200" height="800" loading="lazy">
           </div>
           <div class="journey-frame journey-frame-field" data-journey-frame>
-            <img src="./assets/field/open-field-tractor.webp" alt="" width="1280" height="720" loading="lazy">
+            <img src="./assets/field/open-field-tractor-hd.webp" alt="" width="1600" height="900" loading="lazy">
           </div>
         </div>
         <nav class="journey-navigation" aria-label="Research journey">
@@ -81,8 +81,8 @@ export function landing() {
     <section class="intro" aria-labelledby="hero-title" data-motion="aerial">
       <div class="intro-media" aria-hidden="true">
         <img src="./assets/field/wheat-seasons.webp" alt="" width="1600" height="900" fetchpriority="high">
-        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-seasons.mp4" data-small-source="./assets/field/wheat-seasons-small.mp4"></video>
-        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-closeup.mp4" data-small-source="./assets/field/wheat-closeup-small.mp4"></video>
+        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-seasons-hd.mp4" data-small-source="./assets/field/wheat-seasons-hd-small.mp4"></video>
+        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-closeup-hd.mp4" data-small-source="./assets/field/wheat-closeup-hd-small.mp4"></video>
       </div>
       <div class="wrap intro-grid">
         <div class="intro-copy">
@@ -98,8 +98,8 @@ export function landing() {
 
     <section class="plan-section" id="roadmap" aria-labelledby="plan-title">
       <figure class="field-panorama" data-motion="field" data-field-loop>
-        <img src="./assets/field/open-field-sunset.webp" alt="Wheat stretching to the horizon at sunset" width="1280" height="720" loading="lazy">
-        <video muted playsinline loop preload="none" data-source="./assets/field/open-field-sunset.mp4" data-small-source="./assets/field/open-field-sunset-small.mp4" aria-hidden="true"></video>
+        <img src="./assets/field/open-field-sunset-hd.webp" alt="Wheat stretching to the horizon at sunset" width="1600" height="900" loading="lazy">
+        <video muted playsinline loop preload="none" data-source="./assets/field/open-field-sunset-hd.mp4" data-small-source="./assets/field/open-field-sunset-hd-small.mp4" aria-hidden="true"></video>
         <div class="field-caption wrap">
           <div><h2 id="plan-title">The field pilot</h2><p>We’re exploring a pilot in the Netherlands and looking for growers to help choose a site.</p></div>
           <button type="button" class="motion-control" data-motion-control hidden>Play field scene</button>

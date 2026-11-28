@@ -150,7 +150,7 @@ const chapters = [
 const tourImages = [
   '<figure class="guide-field"><img src="../assets/illustrations/wheat-seedlings.webp" alt="Illustration of young wheat shoots in a growing tray" width="1200" height="800" loading="lazy"></figure>',
   labArtwork('../'),
-  '<figure class="guide-field"><img src="../assets/field/open-field-tractor.webp" alt="A tractor passing through a wheat field" width="1280" height="720" loading="lazy"></figure>',
+  '<figure class="guide-field"><img src="../assets/field/open-field-tractor-hd.webp" alt="A tractor passing through a wheat field" width="1600" height="900" loading="lazy"></figure>',
 ];
 
 export const tour = shell({
