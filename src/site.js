@@ -7,41 +7,57 @@ menu?.addEventListener('keydown', (event) => {
   }
 });
 
+const emblem = document.querySelector('.emblem-stage');
+if (emblem) {
+  const lazyLoadEmblem = new IntersectionObserver(([entry], observer) => {
+    if (entry.isIntersecting) {
+      observer.disconnect();
+      import('./emblem.js').catch(() => {});
+    }
+  }, { rootMargin: '100px' });
+  lazyLoadEmblem.observe(emblem);
+}
+
 const enquiry = document.querySelector('[data-enquiry]');
 if (enquiry) {
   const topic = enquiry.elements.namedItem('topic');
   const status = enquiry.querySelector('[role="status"]');
+  const submit = enquiry.querySelector('[type="submit"]');
   const requestedTopic = new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some((option) => option.value === requestedTopic)) topic.value = requestedTopic;
-  enquiry.querySelector('[type="submit"]').disabled = false;
 
-  enquiry.addEventListener('submit', (event) => {
+  enquiry.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const fields = new FormData(enquiry);
-    const message = fields.get('message').trim();
-    const name = fields.get('name').trim();
-    if (!name || !message) {
-      status.textContent = 'Enter your name and a message to prepare the draft.';
-      enquiry.elements.namedItem(name ? 'message' : 'name').focus();
-      return;
+    if (submit.disabled) return;
+    for (const field of ['name', 'message']) {
+      const input = enquiry.elements.namedItem(field);
+      if (!input.value.trim()) {
+        status.textContent = 'Enter your name and a message.';
+        input.focus();
+        return;
+      }
     }
+    submit.disabled = true;
+    status.textContent = 'Sending…';
 
-    const draft = [
-      'LUMIBION Art Biotechnologies',
-      `Partnership enquiry: ${topic.selectedOptions[0].textContent}`,
-      '',
-      `Name: ${name}`,
-      `Organisation: ${fields.get('organisation').trim() || '—'}`,
-      `Email: ${fields.get('email').trim()}`,
-      '',
-      message
-    ].join('\n');
-    const url = URL.createObjectURL(new Blob([draft], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'lumibion-partnership-enquiry.txt';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    status.textContent = 'Your download is ready to share with your LUMIBION contact.';
+    try {
+      const response = await fetch(enquiry.action, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(enquiry)),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.ok) {
+        const selection = topic.value;
+        enquiry.reset();
+        topic.value = selection;
+        status.textContent = 'Your enquiry was sent. Thank you.';
+      } else {
+        status.textContent = response.status === 429 ? 'Too many attempts. Please wait and try again.' : 'Your enquiry could not be sent. Please check the fields and try again.';
+      }
+    } catch {
+      status.textContent = 'Connection lost. Your message is still here. Please try again.';
+    } finally {
+      submit.disabled = false;
+    }
   });
 }

@@ -1,4 +1,6 @@
 import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { build as bundle } from 'esbuild';
 import { createStyleString } from '@capsizecss/core';
 import instrumentSans from '@capsizecss/metrics/instrumentSans';
 import { generateFontFace, getMetricsForFamily, readMetrics } from 'fontaine';
@@ -21,7 +23,7 @@ const typeCss = ['normal', 'italic'].map((style) => {
   return `@font-face{font-family:"Instrument Sans";src:url("./instrument-sans${suffix}.woff2") format("woff2");font-style:${style};font-weight:400 700;font-display:swap}`;
 }).join('\n') + '\n' + generateFontFace(preferred, { name: 'Instrument Sans fallback', font: 'Arial', metrics: local });
 
-const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
+const images = ['lumibion-emblem.webp', 'emblem-poster.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
 const botanicalImages = [
   'sunflower-specimen', 'field-photo', 'field-photo-sm',
   'nav-work', 'nav-research', 'nav-plan', 'nav-investors', 'nav-guide', 'nav-contact',
@@ -46,6 +48,14 @@ await Promise.all([
   copyFile(dependency('@fontsource-variable/instrument-sans/LICENSE'), asset('instrument-sans-OFL.txt')),
   copyFile(new URL('./src/site.css', import.meta.url), asset('site.css')),
   copyFile(new URL('./src/site.js', import.meta.url), asset('site.js')),
+  bundle({
+    entryPoints: [fileURLToPath(new URL('./src/emblem.js', import.meta.url))],
+    outfile: fileURLToPath(asset('emblem.js')),
+    bundle: true,
+    minify: true,
+    format: 'esm',
+    target: 'es2020',
+  }),
   writeFile(asset('type.css'), typeCss + createStyleString('wordmark-caption', { fontMetrics: instrumentSans, fontSize: 8, leading: 11 })),
   ...Object.entries(pages).map(async ([route, html]) => {
     const folder = new URL(route, out);

@@ -111,3 +111,38 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
   .footer nav { width: 100% }
   .brand img { width: 34px; height: 51px }
 }
+
+:root {
+  --paper: #f9f8f0;
+  --ink: #1d3228;
+  --muted: #45574c;
+  --accent: #1e3a2d;
+  --line: #cfd3c2;
+  --panel: #f1f1e7;
+  --side: clamp(20px,5.05vw,80px);
+}
+.site-header { background: var(--paper); border-color: var(--line) }
+.header-inner { min-height: 73px }
+.brand { gap: 8px }
+.brand img { width: 33px; height: 49px }
+.brand > span { color: var(--accent); font-size: clamp(17px,1.75vw,23px); letter-spacing: .09em }
+.brand small { margin-top: 5px; font-size: .465rem; color: var(--muted); letter-spacing: .12em }
+.site-nav { gap: clamp(17px,2.6vw,44px); font-size: .93rem }
+.header-contact { gap: 12px; border-radius: 4px; border-color: #8e9d8f; padding-inline: 13px }
+.header-contact svg { width: 16px; height: 16px }
+.header-contact:hover { background: #e6ebdf }
+.footer { background: var(--paper); border-color: var(--line) }
+.button, .study-card, .research-band, .enquiry-form { border-radius: 5px }
+.literature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,5vw,75px); color: var(--muted) }
+.literature h2 { margin: 13px 0 0; color: var(--ink); line-height: 1.015 }
+.literature > div:last-child { align-self: end }
+.literature ul { padding-left: 1.2rem }
+.literature li + li { margin-top: 8px }
+.literature li span { white-space: normal; font-size: .83rem }
+.form-note { color: var(--muted); font-size: .875rem; margin-bottom: 16px }
+@media (max-width: 1000px) {
+  .header-inner { min-height: 66px }
+}
+@media (max-width: 760px) {
+  .literature { grid-template-columns: minmax(0,1fr) }
+}

@@ -1,208 +1,111 @@
-const art = (name, classes = '') => `<img class="${classes}" src="./assets/botanical/${name}.webp" alt="" width="640" height="640" loading="lazy">`;
-const action = (url, text, variant) => `<a class="l-action ${variant}" href="${url}">${text}</a>`;
+const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>`;
+const action = (url, text, variant = 'l-primary') => `<a class="l-action ${variant}" href="${url}">${text}${arrow}</a>`;
 
-const soilNotes = [
-  ['study-soil', 'Soil', 'Soil moisture and structure affect how nutrients move towards the roots.'],
-  ['study-seedling', 'Roots', 'We’re interested in how much of the available nutrition the plant takes up.'],
-  ['study-wheat', 'Field conditions', 'A crop can respond differently in the field, where weather and growing practices vary.'],
-];
-
-const stages = [
-  ['seed', 'Seed'],
-  ['germination', 'Germination'],
-  ['seedling', 'Seedling'],
-  ['vegetative', 'Vegetative growth'],
-  ['maturity', 'Maturity'],
-];
-
-const development = [
-  ['study-microscope', 'Establish a baseline', 'Record how plants grow under the same conditions with and without the material.'],
-  ['study-column', 'Assess the photobioreactor', 'Check whether we can use it to make the same material for each trial.'],
-  ['study-clipboard', 'Design a field trial', 'Choose a crop and a site with partners, and agree on what to compare.'],
-];
-
-const measures = [
-  ['measure-leaf', 'Nutrient uptake', 'Do the plants take up more nutrients?'],
-  ['measure-soil', 'Soil moisture', 'Does the amount of water held by the soil change?'],
-  ['measure-plots', 'Repeatability', 'Do we see the same response across plots?'],
-];
-
-const crops = [
-  ['maize', 'Maize'],
-  ['sunflower', 'Sunflower'],
-  ['soybeans', 'Soybeans'],
-  ['tomato', 'Tomatoes'],
-];
-
-const roadmap = [
-  ['partner-papers', 'Settle ownership', 'Clarify who owns the work and what we can share with research partners.'],
-  ['study-microscope', 'Find a research partner', 'Work with a lab to design a study and agree on how to assess the results.'],
-  ['measure-plots', 'Plan the field pilot', 'Choose a site, work out how to supply trial material and check which permissions the pilot would need.'],
+const milestones = [
+  ['Controlled study', 'Compare nutrient uptake and root development in treated and untreated plants grown under the same conditions.'],
+  ['Consistent trial material', 'Assess a photobioreactor as a way to prepare comparable material for repeat studies.'],
+  ['Field pilot', 'Choose a cereal crop and trial site with growers, then agree on what to measure across plots.'],
 ];
 
 const partners = [
-  ['partner-vials', 'Research teams', 'Help design an independent study and decide what to measure.', 'Research enquiry'],
-  ['partner-grain', 'Growers', 'Tell us about your crops and what you’d want a field trial to answer.', 'Field trial enquiry'],
-  ['partner-papers', 'Investors', 'Discuss what it would take to run the study and a field pilot.', 'Investor enquiry'],
-];
-
-const questions = [
-  ['Can growers buy it yet?', 'The first programme is still in research and development.'],
-  ['Is a field trial scheduled?', 'We plan to agree on a crop, site and comparison with research and field partners first.'],
-  ['Why the Netherlands?', 'We’re looking at the Netherlands as a base for research and collaboration with European growers.'],
+  ['Research teams', 'Help design an independent study and agree on how to evaluate the results.', 'Discuss research'],
+  ['Growers', 'Help frame a trial around field conditions and decisions that matter to your farm.', 'Discuss a field trial'],
+  ['Investors', 'Explore what it will take to move from a controlled study to a field pilot.', 'Talk to the team'],
 ];
 
 export function landing() {
   return `
-    <div class="botanical-landing">
-      <section class="bot-hero" aria-labelledby="hero-title">
-        <div class="wrap bot-hero-inner">
-          <div class="bot-hero-copy">
-            <h1 id="hero-title">Soil microbes<br class="hero-break"> and crop nutrition</h1>
-            <p>At LUMIBION, we’re studying whether the cyanobacterium <i>Nostoc commune</i> can improve how crops take up nutrients.</p>
-            <div class="bot-actions">${action('#research','Explore the research','l-primary')}${action('#investors','For investors','l-ghost')}</div>
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <p class="section-label"><span></span> Crop science</p>
+          <h1 id="hero-title">Crop nutrition starts in the <em>soil.</em></h1>
+          <p class="intro-description">We’re studying whether soil microorganisms can help crops take up nutrients. Our first programme focuses on <i>Nostoc commune</i>, a cyanobacterium found in soils.</p>
+          <div class="intro-actions">
+            ${action('#research', 'Explore the research')}
+            <a class="inline-link" href="#investors">For investors ${arrow}</a>
           </div>
-          <figure class="bot-hero-art">
-            <img src="./assets/botanical/sunflower-specimen.webp" width="512" height="1530" alt="Sunflower with its roots exposed" fetchpriority="high">
-            <figcaption>Sunflower and root system</figcaption>
-          </figure>
         </div>
-      </section>
+        <figure class="emblem-stage" aria-label="LUMIBION emblem, a gold double helix with two green leaves">
+          <div class="emblem-background" aria-hidden="true"></div>
+          <img class="emblem-fallback" src="./assets/emblem-poster.webp" width="600" height="700" alt="" fetchpriority="high">
+          <canvas aria-hidden="true"></canvas>
+          <figcaption>
+            <span>The LUMIBION emblem</span>
+            <div class="emblem-controls" data-emblem-controls hidden>
+              <button type="button" data-emblem-turn="-.55" aria-label="Rotate emblem left">←</button>
+              <button type="button" data-emblem-turn=".55" aria-label="Rotate emblem right">→</button>
+              <button type="button" data-emblem-motion>Pause</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="bot-section bot-case" id="approach" aria-labelledby="case-title">
-        <div class="wrap">
-          <div class="bot-intro">
-            <h2 id="case-title">How roots take up nutrients</h2>
-            <p>Roots draw on nutrients dissolved in soil water. To see if a microbe makes a difference, we need to look at the soil and the plant together.</p>
-          </div>
-          <div class="bot-triad">
-            ${soilNotes.map(([icon,title,copy]) => `<article>${art(icon, 'bot-icon')}<h3>${title}</h3><p>${copy}</p></article>`).join('')}
-          </div>
-        </div>
-      </section>
+    <section class="study-overview wrap" id="approach" aria-label="Programme at a glance">
+      <dl class="study-facts">
+        <div><dt>Current stage</dt><dd>Research &amp; development</dd></div>
+        <div><dt>First application</dt><dd>Cereal crop nutrition</dd></div>
+        <div><dt>Next milestone</dt><dd>Independent evaluation</dd></div>
+      </dl>
+    </section>
 
-      <section class="bot-section bot-stages" aria-labelledby="stages-title">
-        <div class="wrap">
-          <div class="bot-intro">
-            <h2 id="stages-title">When to measure growth</h2>
-            <p>As a crop grows, its nutrient needs change. A trial needs to account for the stage at which we measure roots and nutrient uptake.</p>
-          </div>
-          <figure class="growth-atlas">
-            <ol aria-label="Stages of cereal growth">
-              ${stages.map(([name,title]) => `<li>${art(name, 'growth-specimen')}<span>${title}</span></li>`).join('')}
-            </ol>
-            <figcaption>Growth stages of a cereal crop</figcaption>
-          </figure>
+    <section class="research-section wrap" id="research" aria-labelledby="research-title">
+      <div class="research-visual">
+        <img src="./assets/botanical/soil-section.webp" alt="Illustration of a seedling and its roots in a cross-section of soil" width="560" height="560" loading="lazy">
+        <p>Root zone illustration</p>
+      </div>
+      <div class="research-copy">
+        <p class="section-label"><span></span> Our research</p>
+        <h2 id="research-title">What happens around the roots?</h2>
+        <p>Plants absorb dissolved nutrients through their roots. We want to know whether <i>Nostoc commune</i> changes what a plant can take up, and whether the same response appears under field conditions.</p>
+        <div class="research-details">
+          <details>
+            <summary>What would we measure?<span aria-hidden="true"></span></summary>
+            <p>Nutrient uptake and root development would be the starting points. A study could also measure soil moisture to see how conditions around the roots differ.</p>
+          </details>
+          <details>
+            <summary>Why start with cereals?<span aria-hidden="true"></span></summary>
+            <p>Wheat and barley are candidates for the first programme. The trial crop will depend on the site, the growing season and the study design.</p>
+          </details>
         </div>
-      </section>
+        <a class="inline-link" href="./research/">View the research programme ${arrow}</a>
+      </div>
+    </section>
 
-      <section class="bot-section bot-research" id="research" aria-labelledby="macro-title">
-        <div class="wrap bot-split">
-          <figure class="specimen-stage specimen-macro">
-            ${art('microbial', 'specimen-main')}
-            <figcaption>Illustration of a microbial colony</figcaption>
-          </figure>
-          <div class="bot-split-copy">
-            <h2 id="macro-title"><i>Nostoc commune</i></h2>
-            <p>This cyanobacterium is the focus of our first programme. We want to find out whether it changes the nutrients that crops can take up from soil.</p>
-            <dl class="bot-research-facts">
-              <div><dt>Current stage</dt><dd>Research and development</dd></div>
-              <div><dt>Next step</dt><dd>An independent study</dd></div>
-            </dl>
-            ${action('./research/','View the research programme','l-text')}
-          </div>
-        </div>
-      </section>
+    <section class="field-story" aria-labelledby="field-title">
+      <picture>
+        <source media="(max-width: 680px)" srcset="./assets/botanical/field-photo-sm.webp">
+        <img src="./assets/botanical/field-photo.webp" width="1440" height="960" alt="" loading="lazy">
+      </picture>
+      <div class="wrap field-story-inner">
+        <h2 id="field-title">From lab<br> to field.</h2>
+        <p>Field conditions vary with soil, weather and growing practices. A pilot would show whether a response we see in a controlled study can be repeated across plots.</p>
+      </div>
+    </section>
 
-      <section class="bot-section bot-method" id="development" aria-labelledby="method-title">
-        <div class="wrap">
-          <div class="bot-intro">
-            <h2 id="method-title">Before a field trial</h2>
-            <p>We’re considering a photobioreactor to produce material for testing. We need to know whether we can make it consistently and whether plants respond to it.</p>
-          </div>
-          <div class="bot-method-body">
-            <ol class="bot-steps">
-              ${development.map(([icon,title,copy]) => `<li>${art(icon, 'bot-icon')}<div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}
-            </ol>
-            <figure class="specimen-stage specimen-column">
-              ${art('reactor', 'specimen-main')}
-              <figcaption>Illustration of a photobioreactor</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+    <section class="plan-section wrap" id="roadmap" aria-labelledby="plan-title">
+      <div>
+        <p class="section-label"><span></span> Development plan</p>
+        <h2 id="plan-title">The road to a field pilot</h2>
+        <p>We’re exploring the Netherlands as a base for working with European researchers and growers.</p>
+      </div>
+      <ol class="milestones">
+        ${milestones.map(([title, copy], i) => `<li><span aria-hidden="true">0${i + 1}</span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}
+      </ol>
+    </section>
 
-      <section class="bot-field" aria-labelledby="field-title">
-        <div class="bot-field-image">
-          <picture>
-            <source media="(max-width: 680px)" srcset="./assets/botanical/field-photo-sm.webp">
-            <img src="./assets/botanical/field-photo.webp" alt="" width="1536" height="1024" loading="lazy">
-          </picture>
+    <section class="opportunity" id="investors" aria-labelledby="opportunity-title">
+      <div class="wrap opportunity-inner" id="partner">
+        <div class="opportunity-intro">
+          <p class="section-label"><span></span> Partnerships</p>
+          <h2 id="opportunity-title">Help take the research into the field.</h2>
+          <p>We’re looking for partners for the next stage, from independent evaluation to designing and funding a pilot.</p>
         </div>
-        <div class="wrap bot-field-inner">
-          <h2 id="field-title">What would a pilot measure?</h2>
-          <dl class="field-measures">${measures.map(([icon,title,copy]) => `<div><dt>${art(icon, 'bot-icon')}${title}</dt><dd>${copy}</dd></div>`).join('')}</dl>
+        <div class="partner-grid">
+          ${partners.map(([title, copy, cta], i) => `<article><h3>${title}</h3><p>${copy}</p><a class="inline-link" href="./partnership/?topic=${i}">${cta} ${arrow}</a></article>`).join('')}
         </div>
-      </section>
-
-      <section class="bot-section bot-crops" aria-labelledby="crops-title">
-        <div class="wrap">
-          <div class="bot-intro">
-            <h2 id="crops-title">Choosing crops and sites</h2>
-            <p>Which crop we test will depend on the soil, the grower’s usual practices and the question we’re trying to answer. These are examples of crops a future study could consider.</p>
-          </div>
-          <ul class="crop-atlas">
-            ${crops.map(([name,title]) => `<li>${art(name)}<h3>${title}</h3></li>`).join('')}
-          </ul>
-        </div>
-      </section>
-
-      <section class="bot-section bot-roadmap" id="roadmap" aria-labelledby="roadmap-title">
-        <div class="wrap bot-split">
-          <div class="bot-split-copy">
-            <h2 id="roadmap-title">A pilot in the Netherlands</h2>
-            <p>We plan to start with an independent study in the Netherlands. The results would help us decide whether to run a field pilot with local growers.</p>
-          </div>
-          <ol class="bot-roadmap-steps">
-            ${roadmap.map(([icon,title,copy]) => `<li>${art(icon, 'bot-icon')}<div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}
-          </ol>
-        </div>
-      </section>
-
-      <section class="bot-section bot-investors" id="investors" aria-labelledby="investor-title">
-        <div class="wrap investor-grid">
-          <div class="investor-intro">
-            <h2 id="investor-title">For investors</h2>
-            <p>Our immediate goal is an independent study that gives us enough evidence to decide whether to run a field trial.</p>
-            <div class="bot-actions">${action('./partnership/?topic=2','Prepare an investor enquiry','l-primary')}${action('#roadmap','See the pilot plan','l-ghost')}</div>
-          </div>
-          <div class="investor-summary">
-            <h3>What the research needs</h3>
-            <dl>
-              <div><dt>Before the study</dt><dd>A research partner and a reliable source of trial material</dd></div>
-              <div><dt>Before a pilot</dt><dd>Study results and agreement on a crop and a site</dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <section class="bot-section bot-partners" id="partner" aria-labelledby="partner-title">
-        <div class="wrap">
-          <h2 id="partner-title">Work with LUMIBION</h2>
-          <div class="bot-partner-grid">
-            ${partners.map(([icon,title,copy,link],i) => `<article>${art(icon, 'bot-icon')}<h3>${title}</h3><p>${copy}</p>${action('./partnership/?topic='+i, link, 'l-text')}</article>`).join('')}
-          </div>
-        </div>
-      </section>
-
-      <section class="bot-section bot-questions" aria-labelledby="faq-title">
-        <div class="wrap bot-split">
-          <h2 id="faq-title">Common questions</h2>
-          <div class="bot-faq">
-            ${questions.map(([question,answer]) => `<details><summary>${question}<span aria-hidden="true"></span></summary><p>${answer}</p></details>`).join('')}
-            ${action('./tour/','Open the field guide','l-text')}
-          </div>
-        </div>
-      </section>
-    </div>`;
+      </div>
+    </section>
+  `;
 }

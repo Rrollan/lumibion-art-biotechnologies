@@ -1,0 +1,19 @@
+[Unit]
+Description=LUMIBION contact inbox
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/lumibion/enquiries.py
+DynamicUser=yes
+StateDirectory=lumibion-enquiries
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

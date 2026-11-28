@@ -14,10 +14,12 @@
     "@capsizecss/metrics": "^4.5.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
     "fontaine": "^1.0.3",
+    "three": "0.187.0",
     "typograf": "^7.9.1"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
+    "esbuild": "0.28.2",
     "playwright": "^1.65.1"
   }
 }
