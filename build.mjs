@@ -32,7 +32,7 @@ const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-
 
 const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
 const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp'];
-const fieldFiles = ['field-pilot.webp', 'tractor-sunset.webp', 'tractor-sunset.mp4', 'tractor-sunset-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4'];
+const fieldFiles = ['open-field-tractor.webp', 'open-field-sunset.webp', 'open-field-sunset.mp4', 'open-field-sunset-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4'];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
 
 await mkdir(asset('botanical/'), { recursive: true });
