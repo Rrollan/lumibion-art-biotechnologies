@@ -1,30 +1,95 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = matchMedia('(pointer: fine)');
-const hero = document.querySelector('.intro-grid');
+const journey = document.querySelector('[data-journey]');
+if (journey) {
+  const stage = journey.querySelector('[data-journey-stage]');
+  const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
+  const frames = journey.querySelectorAll('[data-journey-frame]');
+  const links = journey.querySelectorAll('[data-journey-link]');
+  const narrow = matchMedia('(max-width: 760px) and (min-height: 456px)');
+  let current = -1;
+  let frameRequest;
 
-if (hero) {
-  const artwork = hero.querySelector('.hero-art');
-  const swayButton = hero.querySelector('[data-sway-control]');
-  let paused = false;
-  const reset = () => {
-    artwork.style.removeProperty('--aim-x');
-    artwork.style.removeProperty('--aim-y');
-  };
-  hero.addEventListener('pointermove', (event) => {
-    if (paused || !finePointer.matches || reducedMotion.matches) return;
-    const bounds = hero.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - .5;
-    const y = (event.clientY - bounds.top) / bounds.height - .5;
-    artwork.style.setProperty('--aim-x', `${x * 27}px`);
-    artwork.style.setProperty('--aim-y', `${y * 23}px`);
+  journey.classList.add('has-journey');
+
+  function updateJourney() {
+    frameRequest = undefined;
+    const positions = chapters.map((chapter) => chapter.getBoundingClientRect().top);
+    const readingLine = narrow.matches
+      ? Math.min(innerHeight - 45, stage.getBoundingClientRect().bottom + 42)
+      : Math.max(116, innerHeight * .44);
+    const last = positions.length - 1;
+    const distance = positions[last] - positions[0];
+    const progress = Math.min(1, Math.max(0, (readingLine - positions[0]) / Math.max(1, distance)));
+    const next = Math.max(0, positions.findLastIndex((top) => top <= readingLine));
+
+    stage.style.setProperty('--journey-progress', progress);
+    if (next === current) return;
+
+    current = next;
+    frames.forEach((frame, index) => frame.classList.toggle('is-active', index === current));
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function scheduleJourney() {
+    frameRequest ??= requestAnimationFrame(updateJourney);
+  }
+
+  updateJourney();
+  addEventListener('scroll', scheduleJourney, { passive: true });
+  addEventListener('resize', scheduleJourney);
+  addEventListener('hashchange', scheduleJourney);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleJourney).observe(journey);
+}
+
+if ('IntersectionObserver' in window) {
+  const mobile = matchMedia('(max-width: 680px)');
+
+  document.querySelectorAll('[data-motion]').forEach((scene) => {
+    const film = scene.querySelector('video');
+    const control = scene.querySelector('[data-motion-control]');
+    const label = scene.dataset.motion === 'aerial' ? 'aerial view' : 'field scene';
+    let requestedPlayback;
+    let visible = false;
+
+    function updatePlayback() {
+      const enabled = requestedPlayback ?? (!reducedMotion.matches && !navigator.connection?.saveData);
+      if (!visible || !enabled || document.hidden) {
+        film.pause();
+        return;
+      }
+      if (film.ended) return;
+
+      if (!film.hasAttribute('src')) {
+        film.src = mobile.matches ? film.dataset.smallSource : film.dataset.source;
+      }
+      film.play().catch(() => { control.textContent = `Play ${label}`; });
+    }
+
+    film.muted = true;
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      requestedPlayback = film.paused;
+      if (film.ended) film.currentTime = 0;
+      updatePlayback();
+    });
+    film.addEventListener('playing', () => {
+      scene.classList.add('has-played');
+      control.textContent = `Pause ${label}`;
+    });
+    film.addEventListener('pause', () => { control.textContent = `Play ${label}`; });
+    film.addEventListener('ended', () => { control.textContent = `Replay ${label}`; });
+    film.addEventListener('error', () => {
+      scene.classList.remove('has-played');
+      control.hidden = true;
+    });
+    reducedMotion.addEventListener('change', updatePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .18;
+      updatePlayback();
+    }, { threshold: .18 }).observe(scene);
   });
-  hero.addEventListener('pointerleave', reset);
-  swayButton.hidden = reducedMotion.matches;
-  swayButton.addEventListener('click', () => {
-    paused = artwork.classList.toggle('is-sway-paused');
-    if (paused) reset();
-    swayButton.textContent = paused ? 'Resume sway' : 'Pause sway';
-  });
-  reducedMotion.addEventListener('change', reset);
-  reducedMotion.addEventListener('change', () => { swayButton.hidden = reducedMotion.matches; });
 }

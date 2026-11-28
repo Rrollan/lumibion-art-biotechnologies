@@ -1,105 +1,119 @@
 const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>`;
 const arrowDown = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>`;
 
-export const milestones = [
-  ['Controlled study', 'Compare nutrient uptake in plants grown with and without the study material under the same conditions.'],
-  ['Repeatable material', 'Assess whether we can prepare consistent trial material for repeat studies.'],
-  ['Field pilot', 'Work with growers to choose a cereal crop, a site and the measurements that matter.'],
+const chapters = [
+  {
+    id: 'lab', label: 'Laboratory', title: 'Start with one soil microbe',
+    copy: 'Our first candidate is <i>Nostoc commune</i>, a cyanobacterium found in soil. Wheat and barley are candidate crops.',
+    link: ['./research/', 'Read the research plan'],
+  },
+  {
+    id: 'trial', label: 'Controlled study', title: 'Measure nutrient uptake',
+    copy: 'Compare nutrient uptake and early growth in two groups raised under the same conditions.',
+    comparison: true,
+  },
+  {
+    id: 'field', label: 'Field pilot', title: 'Test across field plots',
+    copy: 'If a response repeats in the lab, a field pilot would check whether it holds across plots.',
+    link: ['#roadmap', 'Continue to the field'],
+  },
 ];
 
-export const partners = [
-  ['Research teams', 'Help design an independent study.'],
-  ['Growers', 'Help frame a trial around real farming decisions.'],
-  ['Investors', 'Discuss the next research milestone and what it will take to reach it.'],
+const partners = [
+  ['Research teams', 'Design an independent study.'],
+  ['Growers', 'Plan a trial that fits a working farm.'],
+  ['Investors', 'Discuss funding for independent evaluation.'],
 ];
 
-const views = [
-  { id: 'study', tab: 'The study', title: 'Run a controlled comparison', copy: 'Grow comparable plants under the same conditions, with and without the study material. Compare nutrient uptake and early growth.' },
-  { id: 'grain', tab: 'The crop', title: 'Start with cereals', copy: 'Wheat and barley are candidates for our first studies. We want to know if the cyanobacterium <i>Nostoc commune</i> affects how much nutrition a plant takes up.' },
-  { id: 'field', tab: 'The field', title: 'See what holds up in the field', copy: 'Soil and weather vary across sites. A field pilot would show whether any response we see in the lab repeats across plots.' },
-];
-
-function grainArtwork() {
-  return `<figure class="grain-artwork"><img src="./assets/illustrations/kernels.webp" alt="Botanical illustration of three wheat kernels" width="1000" height="750" loading="lazy"></figure>`;
+export function labArtwork(root = './', priority) {
+  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/lab-bench.webp" alt="Illustrative view of a laboratory bench with an optical microscope and a glass Petri dish" width="1200" height="800" ${priority === 'high' ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`;
 }
 
-export function labArtwork(root = './') {
-  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/lab-bench.webp" alt="Illustrative view of a laboratory bench with an optical microscope and a glass Petri dish" width="1200" height="800" loading="lazy"></figure>`;
-}
-
-export function partnerLinks(root = './') {
+function partnerLinks() {
   return `<div class="partner-grid">
-    ${partners.map(([title, copy], i) => `<a class="partner-link" href="${root}partnership/?topic=${i}"><div><h3>${title}</h3><p>${copy}</p></div><span>${arrow}</span></a>`).join('')}
+    ${partners.map(([title, copy], i) => `<a class="partner-link" href="./partnership/?topic=${i}"><div><h3>${title}</h3><p>${copy}</p></div><span>${arrow}</span></a>`).join('')}
   </div>`;
 }
 
-function studyArtwork(id) {
-  if (id === 'grain') return grainArtwork();
-  return id === 'study'
-    ? labArtwork()
-    : `<figure class="field-artwork"><img src="./assets/illustrations/cereal-field.webp" alt="Drawn landscape of cereal fields" width="1500" height="844" loading="lazy"></figure>`;
+function comparison() {
+  return `<details class="journey-comparison">
+    <summary>What will we compare?<span aria-hidden="true"></span></summary>
+    <dl><div><dt>Comparison group</dt><dd>Plants without the study material.</dd></div><div><dt>Study group</dt><dd>Plants with the study material.</dd></div></dl>
+  </details>`;
+}
+
+function researchJourney() {
+  return `<section class="research-section wrap" id="research" aria-labelledby="research-title" data-journey>
+    <div class="research-heading">
+      <h2 id="research-title">From lab to field</h2>
+      <p id="approach">Study in development. Seeking independent research partners.</p>
+    </div>
+    <div class="journey-layout">
+      <div class="journey-stage" data-journey-stage>
+        <div class="journey-art" aria-hidden="true">
+          <div class="journey-frame journey-frame-lab is-active" data-journey-frame>
+            <img src="./assets/illustrations/lab-bench.webp" alt="" width="1200" height="800" loading="lazy">
+          </div>
+          <div class="journey-frame journey-frame-trial" data-journey-frame>
+            <img src="./assets/illustrations/wheat-seedlings.webp" alt="" width="1200" height="800" loading="lazy">
+          </div>
+          <div class="journey-frame journey-frame-field" data-journey-frame>
+            <img src="./assets/field/field-pilot.webp" alt="" width="1280" height="720" loading="lazy">
+          </div>
+        </div>
+        <nav class="journey-navigation" aria-label="Research journey">
+          <div class="journey-rail" aria-hidden="true"></div>
+          <ol>${chapters.map(({id,label}, index) => `<li><a href="#chapter-${id}" data-journey-link><span aria-hidden="true">${index + 1}</span>${label}</a></li>`).join('')}</ol>
+        </nav>
+      </div>
+      <div class="journey-chapters">
+        ${chapters.map(({id,label,title,copy,link,comparison:hasComparison}) => `<article class="journey-chapter" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
+          <div class="journey-chapter-body">
+            <p class="journey-label">${label}</p>
+            <h3 id="chapter-title-${id}">${title}</h3>
+            <p>${copy}</p>
+            ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${arrow}</a>` : ''}
+            ${hasComparison ? comparison() : ''}
+          </div>
+        </article>`).join('')}
+      </div>
+    </div>
+  </section>`;
 }
 
 export function landing() {
   return `
-    <section class="intro" aria-labelledby="hero-title">
+    <section class="intro" aria-labelledby="hero-title" data-motion="aerial">
+      <div class="intro-media" aria-hidden="true">
+        <img src="./assets/field/aerial-wheat.webp" alt="" width="1280" height="720" fetchpriority="high">
+        <video muted playsinline preload="none" data-source="./assets/field/aerial-wheat.mp4" data-small-source="./assets/field/aerial-wheat-small.mp4"></video>
+      </div>
       <div class="wrap intro-grid">
         <div class="intro-copy">
-        <h1 id="hero-title"><span>What feeds</span><br> a crop?</h1>
-          <p>We study how soil microbes affect cereal crop nutrition.</p>
+          <h1 id="hero-title"><span>What feeds</span><br> a crop?</h1>
+          <p>Can a soil microbe help wheat and barley take up nutrients? We’re designing a study to find out.</p>
           <a class="l-action" href="#research">Explore the research ${arrowDown}</a>
         </div>
-        <figure class="hero-art">
-          <span class="hero-sun" aria-hidden="true"></span>
-          <picture>
-            <source media="(max-width: 680px)" srcset="./assets/illustrations/wheat-ear-small.webp">
-            <img src="./assets/illustrations/wheat-ear.webp" alt="Botanical illustration of a golden wheat ear" width="1024" height="1280" fetchpriority="high">
-          </picture>
-        </figure>
-        <button class="sway-control" type="button" data-sway-control hidden>Pause sway</button>
+        <button class="motion-control" type="button" data-motion-control hidden>Play aerial view</button>
       </div>
     </section>
 
-    <section class="study-overview" id="approach" aria-label="Programme at a glance">
-      <dl class="study-facts wrap">
-        <div><dt>Current stage</dt><dd>Research &amp; development</dd></div>
-        <div><dt>First application</dt><dd>Cereal crop nutrition</dd></div>
-        <div><dt>Next milestone</dt><dd>Independent evaluation</dd></div>
-      </dl>
-    </section>
-
-    <section class="research-section wrap" id="research" aria-labelledby="research-title">
-      <div class="research-heading">
-        <h2 id="research-title">What we’re testing</h2>
-        <p>Can a soil microorganism help cereal crops take up more nutrients?</p>
-      </div>
-      <div class="research-lens" data-lens>
-        <div class="lens-tabs" data-lens-tabs role="tablist" aria-label="Explore the research" hidden>
-          ${views.map(({id,tab}, i) => `<button type="button" id="tab-${id}" role="tab" aria-selected="${i === 0}" aria-controls="lens-${id}" tabindex="${i === 0 ? 0 : -1}">${tab}</button>`).join('')}
-        </div>
-        ${views.map(({id,title,copy}) => `<div class="lens-panel lens-${id}" id="lens-${id}" data-lens-panel>
-          <div class="lens-media">${studyArtwork(id)}</div>
-          <div class="lens-copy"><h3>${title}</h3><p>${copy}</p><a class="inline-link" href="./research/">View the study plan ${arrow}</a></div>
-        </div>`).join('')}
-      </div>
-    </section>
+    ${researchJourney()}
 
     <section class="plan-section" id="roadmap" aria-labelledby="plan-title">
-      <div class="wrap plan-heading">
-        <h2 id="plan-title">From lab<br> to field</h2>
-        <p>We’re exploring the Netherlands as a base for working with European researchers and growers.</p>
-      </div>
-      <figure class="field-panorama">
-        <img src="./assets/illustrations/cereal-field.webp" alt="Illustrated landscape of golden wheat fields" width="1540" height="867" loading="lazy">
+      <figure class="field-panorama" data-motion="field" data-field-loop>
+        <img src="./assets/field/tractor-sunset.webp" alt="Wheat at sunset beside a farm track" width="1280" height="720" loading="lazy">
+        <video muted playsinline loop preload="none" data-source="./assets/field/tractor-sunset.mp4" data-small-source="./assets/field/tractor-sunset-small.mp4" aria-hidden="true"></video>
+        <div class="field-caption wrap">
+          <div><h2 id="plan-title">The field pilot</h2><p>We’re exploring a pilot in the Netherlands and looking for growers to help choose a site.</p></div>
+          <button type="button" class="motion-control" data-motion-control hidden>Play field scene</button>
+        </div>
       </figure>
-      <ol class="milestones wrap">
-        ${milestones.map(([title, copy], i) => `<li><span class="milestone-count" aria-hidden="true">0${i + 1}</span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}
-      </ol>
     </section>
 
     <section class="opportunity" id="investors" aria-labelledby="opportunity-title">
       <div class="wrap opportunity-inner" id="partner">
-        <div class="opportunity-intro"><h2 id="opportunity-title">Work with us</h2><p>We’re looking for partners to evaluate the research and design a field pilot.</p></div>
+        <h2 id="opportunity-title">Work with us</h2>
         ${partnerLinks()}
       </div>
     </section>

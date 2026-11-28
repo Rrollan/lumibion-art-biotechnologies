@@ -7,50 +7,6 @@ menu?.addEventListener('keydown', (event) => {
   }
 });
 
-const lens = document.querySelector('[data-lens]');
-if (lens) {
-  const tabList = lens.querySelector('[data-lens-tabs]');
-  const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-  function selectTab(selected) {
-    tabs.forEach((tab, index) => {
-      const active = tab === selected;
-      const panel = panels[index];
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      panel.hidden = !active;
-      panel.classList.toggle('is-current', active);
-    });
-  }
-
-  panels.forEach((panel, index) => {
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tabs[index].id);
-    panel.tabIndex = 0;
-  });
-  tabList.addEventListener('click', (event) => {
-    const selected = event.target.closest('[role="tab"]');
-    if (selected) selectTab(selected);
-  });
-  tabList.addEventListener('keydown', (event) => {
-    const current = tabs.indexOf(event.target);
-    if (current === -1) return;
-    const destinations = {
-      ArrowLeft: (current + tabs.length - 1) % tabs.length,
-      ArrowRight: (current + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = destinations[event.key];
-    if (typeof next !== 'number') return;
-    event.preventDefault();
-    tabs[next].focus();
-    selectTab(tabs[next]);
-  });
-  selectTab(tabs[0]);
-  tabList.hidden = false;
-}
-
 if (document.querySelector('.intro-grid')) import(`./motion.js${new URL(import.meta.url).search}`);
 
 const enquiry = document.querySelector('[data-enquiry]');

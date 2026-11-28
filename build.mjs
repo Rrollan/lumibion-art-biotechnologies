@@ -31,14 +31,17 @@ const typeCss = ['normal', 'italic'].map((style) => {
 const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-condensed.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}';
 
 const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
-const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp'];
+const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp'];
+const fieldFiles = ['field-pilot.webp', 'tractor-sunset.webp', 'tractor-sunset.mp4', 'tractor-sunset-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4'];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
 
 await mkdir(asset('botanical/'), { recursive: true });
 await mkdir(asset('illustrations/'), { recursive: true });
+await mkdir(asset('field/'), { recursive: true });
 await Promise.all([
   ...images.map((name) => copyFile(publicFile('assets/' + name), asset(name))),
   ...illustrationFiles.map((name) => copyFile(publicFile('assets/illustrations/' + name), asset('illustrations/' + name))),
+  ...fieldFiles.map((name) => copyFile(publicFile('assets/field/' + name), asset('field/' + name))),
   copyFile(publicFile('assets/botanical/microbial.webp'), asset('botanical/microbial.webp')),
   copyFile(normalFont, asset('instrument-sans.woff2')),
   copyFile(dependency(fontRoot + 'italic.woff2'), asset('instrument-sans-italic.woff2')),

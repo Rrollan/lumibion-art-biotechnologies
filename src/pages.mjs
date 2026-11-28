@@ -29,7 +29,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lumibion.com/assets/illustrations/cereal-field.webp">
+  <meta property="og:image" content="https://lumibion.com/assets/field/aerial-wheat.webp">
   <title>${title}</title>
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.ico" sizes="any">
@@ -77,16 +77,16 @@ const topics = ['Research', 'Field trial', 'Investment'];
 export function makeHome() {
   return shell({
     title: 'LUMIBION Art Biotechnologies | Crop Nutrition Research',
-    description: 'LUMIBION studies soil microorganisms and crop nutrition, starting with Nostoc commune and a research programme for cereal crops.',
+    description: 'LUMIBION is developing a study on the soil microbe Nostoc commune and nutrient uptake in cereal crops.',
     home: true,
     body: landing()
   });
 }
 
 const researchPanels = [
-  ['Research question', 'Can <i>Nostoc commune</i> improve nutrient uptake?', 'We want to compare plants grown under the same conditions with and without the material.'],
-  ['Current stage', 'The programme is in development', 'We’re considering how to make consistent trial material and looking for a research partner to design an independent study.'],
-  ['Field trial', 'What a field trial would test', 'We want to see whether a response in the lab also appears in the field. Wheat and barley are initial candidates. The final crop, site and measurements would be agreed with trial partners.'],
+  ['Trial material', 'Use a consistent sample', 'Prepare comparable material for each repeat and document what goes into the study.'],
+  ['Controlled study', 'Measure the plant response', 'With a research partner, compare nutrient uptake and early growth in plants with and without the study material.'],
+  ['Field pilot', 'Check that it repeats', 'If the lab study supports a pilot, agree on the crop, site and measurements with growers.'],
 ];
 
 function studyPlan() {
@@ -108,30 +108,25 @@ export const research = shell({
     <div class="wrap">
       <section class="research-header editorial-header section">
         <div>
-          <h1>Can microbes help feed crops?</h1>
-          <p>Our first study focuses on <i>Nostoc commune</i>, a cyanobacterium found in soils.</p>
+          <h1><i>Nostoc commune</i> and crop nutrition</h1>
+          <p>Can this soil cyanobacterium change how cereal crops take up nutrients? The study is in development.</p>
           ${button('#programme', 'Read the study plan', 'link')}
         </div>
-        <figure><img src="../assets/illustrations/kernels.webp" alt="Botanical illustration of three wheat kernels" width="1000" height="750" fetchpriority="high"></figure>
+        ${labArtwork('../', 'high')}
       </section>
       <section class="programme" id="programme" aria-labelledby="programme-title">
         <h2 id="programme-title">Study plan</h2>
         ${studyPlan()}
       </section>
-      <section class="study-chapter" aria-labelledby="lab-title">
-        <div class="study-chapter-copy"><h2 id="lab-title">In the lab</h2><p>We would compare plants under the same conditions before asking whether a response can be repeated in a field trial.</p></div>
-        ${labArtwork('../')}
-      </section>
       <section class="literature programme" aria-labelledby="literature-title">
         <div>
-          <p class="section-label"><span></span> Published literature</p>
-          <h2 id="literature-title">What other researchers have studied</h2>
+          <h2 id="literature-title">Published studies</h2>
         </div>
         <div>
-          <p>Independent studies have investigated particular <i>Nostoc commune</i> strains in early plant growth. Their findings apply to the strains and conditions studied. Our proposed trials address how the material we select performs under controlled conditions and in the field.</p>
+          <p>Researchers have tested specific cyanobacterial strains on maize and wheat seedlings. LUMIBION’s candidate needs its own evaluation.</p>
           <ul>
-            <li><a class="text-link" href="https://www.sciencedirect.com/science/article/pii/S2211926425002425">Maize seedling and hydroponic research <span>· Algal Research, 2025</span></a></li>
-            <li><a class="text-link" href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1659217/full">Wheat seedling research <span>· Frontiers in Plant Science, 2025</span></a></li>
+            <li><a class="text-link" href="https://doi.org/10.1016/j.algal.2025.104131">Maize seedling and hydroponic research <span>· Algal Research, 2025</span></a></li>
+            <li><a class="text-link" href="https://doi.org/10.3389/fpls.2025.1659217">Wheat seedling research <span>· Frontiers in Plant Science, 2025</span></a></li>
           </ul>
         </div>
       </section>
@@ -143,20 +138,15 @@ export const research = shell({
 });
 
 const chapters = [
-  ['soil', 'Cereals', 'Why start with cereals?', 'Wheat and barley are candidates for our first studies. The trial crop will depend on the site, the season and the study design.'],
-  ['research-in-focus', 'Research', 'What we want to learn about <i>Nostoc commune</i>', 'We’re asking whether this cyanobacterium changes nutrient uptake. A lab comparison would tell us what to look for in a field trial.'],
-  ['pilot', 'Field trial', 'What to check in the field', 'Researchers and growers would choose a crop and a site, then agree on what to measure. One question is whether a plant response appears consistently across plots.'],
+  ['soil', 'Crop', 'Choose a crop', 'Wheat and barley are candidates. The choice depends on the site and planting season.'],
+  ['research-in-focus', 'Measurements', 'Agree on what to measure', 'Start with nutrient uptake and early growth. Use the controlled study to decide which measurements belong in the field.'],
+  ['pilot', 'Site', 'Find a site for the trial', 'We’re exploring the Netherlands for a pilot. Growers can help assess how a trial would fit their plots and field calendar.'],
 ];
 
 const tourImages = [
-  `<figure class="guide-specimen"><img src="../assets/illustrations/kernels.webp" alt="Botanical illustration of wheat kernels" width="1000" height="750" loading="lazy"><figcaption>Wheat grains</figcaption></figure>`,
-  `<figure class="specimen-stage guide-specimen">
-    <img class="specimen-main" src="../assets/botanical/microbial.webp" alt="" width="560" height="560" loading="lazy">
-    <figcaption>Illustration of a microbial colony</figcaption>
-  </figure>`,
-  `<figure class="guide-field">
-    <img src="../assets/illustrations/cereal-field.webp" alt="Drawn landscape of cereal fields" width="1500" height="844" loading="lazy">
-  </figure>`,
+  '<figure class="guide-field"><img src="../assets/illustrations/wheat-seedlings.webp" alt="Illustration of young wheat shoots in a growing tray" width="1200" height="800" loading="lazy"></figure>',
+  labArtwork('../'),
+  '<figure class="guide-field"><img src="../assets/field/field-pilot.webp" alt="A tractor passing through a wheat field" width="1280" height="720" loading="lazy"></figure>',
 ];
 
 export const tour = shell({
@@ -168,7 +158,7 @@ export const tour = shell({
     <div class="wrap">
       <section class="tour-header section">
         <h1>Field guide</h1>
-        <p>See why the programme starts with cereals and what a field pilot would measure.</p>
+        <p>Decisions to make with growers before a pilot.</p>
       </section>
       <div class="story">
         <nav class="story-nav" aria-label="Field guide chapters">
@@ -195,9 +185,8 @@ export const partnership = shell({
     <section class="section wrap contact-layout">
       <div>
         <h1>Contact LUMIBION</h1>
-        <p class="contact-description">Get in touch about research, field trials or investment.</p>
-        <a class="text-link" href="../#investors">Explore partnership opportunities</a>
-        <figure class="contact-illustration"><img src="../assets/illustrations/cereal-field.webp" alt="Illustration of cereal fields at harvest" width="1500" height="844" loading="lazy"></figure>
+        <p class="contact-description">Research, field trials and investment enquiries.</p>
+        <figure class="contact-illustration"><img src="../assets/field/aerial-wheat.webp" alt="" width="1280" height="720" loading="lazy"></figure>
       </div>
       <form class="enquiry-form" action="../api/enquiries" method="post" data-enquiry>
         <label for="topic">Topic</label>
