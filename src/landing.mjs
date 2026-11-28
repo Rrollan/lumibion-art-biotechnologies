@@ -1,28 +1,26 @@
-const arrow = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>`;
-const arrowDown = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>`;
-
+import { icon } from './icons.mjs';
 const chapters = [
   {
-    id: 'lab', label: 'Laboratory', title: 'Start with one soil microbe',
+    id: 'lab', symbol: 'microscope', label: 'Laboratory', title: 'Start with one soil microbe',
     copy: 'Our first candidate is <i>Nostoc commune</i>, a cyanobacterium found in soil. Wheat and barley are candidate crops.',
     link: ['./research/', 'Read the research plan'],
   },
   {
-    id: 'trial', label: 'Controlled study', title: 'Measure nutrient uptake',
+    id: 'trial', symbol: 'compare', label: 'Controlled study', title: 'Measure nutrient uptake',
     copy: 'Compare nutrient uptake and early growth in two groups raised under the same conditions.',
     comparison: true,
   },
   {
-    id: 'field', label: 'Field pilot', title: 'Test across field plots',
+    id: 'field', symbol: 'field', label: 'Field pilot', title: 'Test across field plots',
     copy: 'If a response repeats in the lab, a field pilot would check whether it holds across plots.',
     link: ['#roadmap', 'Continue to the field'],
   },
 ];
 
 const partners = [
-  ['Research teams', 'Design an independent study.'],
-  ['Growers', 'Plan a trial that fits a working farm.'],
-  ['Investors', 'Discuss funding for independent evaluation.'],
+  ['microscope', 'Research teams', 'Design an independent study.'],
+  ['sprout', 'Growers', 'Plan a trial that fits a working farm.'],
+  ['investment', 'Investors', 'Discuss funding for independent evaluation.'],
 ];
 
 export function labArtwork(root = './', priority) {
@@ -31,13 +29,13 @@ export function labArtwork(root = './', priority) {
 
 function partnerLinks() {
   return `<div class="partner-grid">
-    ${partners.map(([title, copy], i) => `<a class="partner-link" href="./partnership/?topic=${i}"><div><h3>${title}</h3><p>${copy}</p></div><span>${arrow}</span></a>`).join('')}
+    ${partners.map(([symbol, title, copy], i) => `<a class="partner-link" href="./partnership/?topic=${i}"><span class="partner-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${copy}</p></div>${icon('arrowRight')}</a>`).join('')}
   </div>`;
 }
 
 function comparison() {
   return `<details class="journey-comparison">
-    <summary>What will we compare?<span aria-hidden="true"></span></summary>
+    <summary>What will we compare?<span>${icon('plus')}${icon('minus')}</span></summary>
     <dl><div><dt>Comparison group</dt><dd>Plants without the study material.</dd></div><div><dt>Study group</dt><dd>Plants with the study material.</dd></div></dl>
   </details>`;
 }
@@ -63,7 +61,7 @@ function researchJourney() {
         </div>
         <nav class="journey-navigation" aria-label="Research journey">
           <div class="journey-rail" aria-hidden="true"></div>
-          <ol>${chapters.map(({id,label}, index) => `<li><a href="#chapter-${id}" data-journey-link><span aria-hidden="true">${index + 1}</span>${label}</a></li>`).join('')}</ol>
+          <ol>${chapters.map(({id,label,symbol}) => `<li><a href="#chapter-${id}" data-journey-link><span class="journey-icon">${icon(symbol)}</span>${label}</a></li>`).join('')}</ol>
         </nav>
       </div>
       <div class="journey-chapters">
@@ -72,7 +70,7 @@ function researchJourney() {
             <p class="journey-label">${label}</p>
             <h3 id="chapter-title-${id}">${title}</h3>
             <p>${copy}</p>
-            ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${arrow}</a>` : ''}
+            ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>` : ''}
             ${hasComparison ? comparison() : ''}
           </div>
         </article>`).join('')}
@@ -90,12 +88,12 @@ export function landing() {
       </div>
       <div class="wrap intro-grid">
         <div class="intro-copy">
-          <h1 id="hero-title"><span>What feeds</span><br> a crop?</h1>
-          <p>Can a soil microbe help wheat and barley take up nutrients? We’re designing a study to find out.</p>
-          <a class="l-action" href="#research">Explore the research ${arrowDown}</a>
+          <h1 id="hero-title">What feeds a crop?</h1>
+          <p>Can a soil microbe help wheat and barley take up nutrients?</p>
+          <a class="l-action" href="#research">Explore the research ${icon('arrowDown')}</a>
         </div>
-        <button class="motion-control" type="button" data-motion-control hidden>Play aerial view</button>
       </div>
+      <button class="intro-playback" type="button" data-motion-control hidden><span data-motion-label>Play aerial view</span></button>
     </section>
 
     ${researchJourney()}

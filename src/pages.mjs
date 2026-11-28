@@ -1,22 +1,23 @@
 import { landing, labArtwork } from './landing.mjs';
+import { icon } from './icons.mjs';
 
 const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-emblem.webp" width="48" height="60" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
 
-const button = (url, label, variant = 'solid') => `<a class="button ${variant}" href="${url}">${label}</a>`;
+const button = (url, label, variant = 'solid', symbol = 'arrowRight') => `<a class="button ${variant}" href="${url}">${label}${icon(symbol)}</a>`;
 function shell({ title, description, root = './', active, body, home = false }) {
   const pageLink = (page, text) => `<a href="${root}${page}/"${active === page ? ' aria-current="page"' : ''}>${text}</a>`;
   const index = home ? '' : root;
   const canonical = 'https://lumibion.com/' + (active ? active + '/' : '');
   const navigation = [
-    [home ? '#research' : root + 'research/', 'Research', active === 'research'],
-    [index + '#roadmap', 'Pilot plan'],
-    [index + '#investors', 'Investors'],
-    [root + 'tour/', 'Field guide', active === 'tour'],
+    [home ? '#research' : root + 'research/', 'Research', 'microscope', active === 'research'],
+    [index + '#roadmap', 'Pilot plan', 'field'],
+    [index + '#investors', 'Investors', 'investment'],
+    [root + 'tour/', 'Field guide', 'guide', active === 'tour'],
   ];
-  const menuLinks = navigation.map(([href, name, current]) =>
-    `<a href="${href}"${current ? ' aria-current="page"' : ''}>${name}</a>`
+  const menuLinks = navigation.map(([href, name, symbol, current]) =>
+    `<a href="${href}"${current ? ' aria-current="page"' : ''}>${icon(symbol)}${name}</a>`
   ).join('');
-  const contactLink = `<a class="header-contact" href="${root}partnership/">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>`;
+  const contactLink = `<a class="header-contact" href="${root}partnership/">${icon('envelope')}Contact</a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -51,10 +52,10 @@ function shell({ title, description, root = './', active, body, home = false }) 
       </nav>
       ${contactLink}
       <details class="mobile-nav">
-        <summary aria-label="Menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></summary>
+        <summary aria-label="Menu"><span>Menu</span>${icon('menu')}</summary>
         <nav aria-label="Mobile navigation">
           ${menuLinks}
-          <a href="${root}partnership/">Contact</a>
+          <a href="${root}partnership/">${icon('envelope')}Contact</a>
         </nav>
       </details>
     </div>
@@ -84,15 +85,15 @@ export function makeHome() {
 }
 
 const researchPanels = [
-  ['Trial material', 'Use a consistent sample', 'Prepare comparable material for each repeat and document what goes into the study.'],
-  ['Controlled study', 'Measure the plant response', 'With a research partner, compare nutrient uptake and early growth in plants with and without the study material.'],
-  ['Field pilot', 'Check that it repeats', 'If the lab study supports a pilot, agree on the crop, site and measurements with growers.'],
+  ['sample', 'Trial material', 'Use a consistent sample', 'Prepare comparable material for each repeat and document what goes into the study.'],
+  ['compare', 'Controlled study', 'Measure the plant response', 'With a research partner, compare nutrient uptake and early growth in plants with and without the study material.'],
+  ['field', 'Field pilot', 'Check that it repeats', 'If the lab study supports a pilot, agree on the crop, site and measurements with growers.'],
 ];
 
 function studyPlan() {
   return `<div class="study-grid">
-    ${researchPanels.map(([topic, title, copy]) => `<article class="study-card">
-      <p class="study-topic">${topic}</p>
+    ${researchPanels.map(([symbol, topic, title, copy]) => `<article class="study-card">
+      <p class="study-topic">${icon(symbol)}${topic}</p>
       <h3>${title}</h3>
       <p>${copy}</p>
     </article>`).join('')}
@@ -110,7 +111,7 @@ export const research = shell({
         <div>
           <h1><i>Nostoc commune</i> and crop nutrition</h1>
           <p>Can this soil cyanobacterium change how cereal crops take up nutrients? The study is in development.</p>
-          ${button('#programme', 'Read the study plan', 'link')}
+          ${button('#programme', 'Read the study plan', 'link', 'arrowDown')}
         </div>
         ${labArtwork('../', 'high')}
       </section>
@@ -132,15 +133,15 @@ export const research = shell({
       </section>
       <section class="research-band research-partner" aria-labelledby="research-partner-title">
         <h2 id="research-partner-title">Help design the study</h2>
-        ${button('../partnership/?topic=0', 'Contact the research team', 'outline')}
+        ${button('../partnership/?topic=0', 'Contact the research team', 'outline', 'envelope')}
       </section>
     </div>`
 });
 
 const chapters = [
-  ['soil', 'Crop', 'Choose a crop', 'Wheat and barley are candidates. The choice depends on the site and planting season.'],
-  ['research-in-focus', 'Measurements', 'Agree on what to measure', 'Start with nutrient uptake and early growth. Use the controlled study to decide which measurements belong in the field.'],
-  ['pilot', 'Site', 'Find a site for the trial', 'We’re exploring the Netherlands for a pilot. Growers can help assess how a trial would fit their plots and field calendar.'],
+  ['soil', 'sprout', 'Crop', 'Choose a crop', 'Wheat and barley are candidates. The choice depends on the site and planting season.'],
+  ['research-in-focus', 'measure', 'Measurements', 'Agree on what to measure', 'Start with nutrient uptake and early growth. Use the controlled study to decide which measurements belong in the field.'],
+  ['pilot', 'location', 'Site', 'Find a site for the trial', 'We’re exploring the Netherlands for a pilot. Growers can help assess how a trial would fit their plots and field calendar.'],
 ];
 
 const tourImages = [
@@ -162,13 +163,13 @@ export const tour = shell({
       </section>
       <div class="story">
         <nav class="story-nav" aria-label="Field guide chapters">
-          ${chapters.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}
+          ${chapters.map(([id, symbol, name]) => `<a href="#${id}">${icon(symbol)}${name}</a>`).join('')}
         </nav>
-        ${chapters.map(([id,,title,text], i) => `<section class="story-chapter" id="${id}" aria-labelledby="${id}-title">
+        ${chapters.map(([id,,,title,text], i) => `<section class="story-chapter" id="${id}" aria-labelledby="${id}-title">
           <div class="story-copy">
             <h2 id="${id}-title">${title}</h2>
             <p>${text}</p>
-            ${i === 2 ? button('../partnership/?topic=1','Discuss a pilot') : ''}
+            ${i === 2 ? button('../partnership/?topic=1','Discuss a pilot', 'solid', 'envelope') : ''}
           </div>
           ${tourImages[i]}
         </section>`).join('')}
@@ -204,7 +205,7 @@ export const partnership = shell({
           <input id="fax" name="fax" autocomplete="off" tabindex="-1">
         </div>
         <p class="form-note" id="form-note">We use these details to respond to your enquiry and keep submissions for up to 90 days.</p>
-        <button class="button solid" type="submit" aria-describedby="form-note">Send enquiry</button>
+        <button class="button solid" type="submit" aria-describedby="form-note">Send enquiry${icon('send')}</button>
         <p class="form-status" role="status"></p>
       </form>
     </section>`

@@ -12,7 +12,7 @@ npm run dev
 
 The static build is written to `dist/`. The contact form uses the production contact service. To test sending locally, use `deploy/enquiries.py` with a disposable `STATE_DIRECTORY` and set `LUMIBION_ORIGIN` to the test site's origin. Forward `/api/enquiries` to port `8374` in the local test web server.
 
-The images in `public/assets/illustrations` were created with ImageGen. The home page research journey changes scenes with scroll position and supports direct chapter links. The aerial wheat time-lapse and 30-second tractor loop in `public/assets/field` were generated in Higgsfield with Seedance 2.5. Each scene loads when visible, plays a smaller file on mobile, and can be paused. The aerial sequence ends on the ripe field and can be replayed. With reduced motion enabled, both scenes show a still until visitors choose to play them.
+The images in `public/assets/illustrations` were created with ImageGen. The home page research journey changes scenes with scroll position and supports direct chapter links. The aerial wheat time-lapse and 30-second tractor loop in `public/assets/field` were generated in Higgsfield with Seedance 2.5. Each scene loads when visible, plays a smaller file on mobile, and can be paused. The aerial sequence ends on the ripe field. Click or tap the image to pause, resume, or replay it. With reduced motion enabled, both scenes show a still until visitors choose to play them.
 
 ## Production
 

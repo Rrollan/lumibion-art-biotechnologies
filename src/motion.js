@@ -50,6 +50,7 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('[data-motion]').forEach((scene) => {
     const film = scene.querySelector('video');
     const control = scene.querySelector('[data-motion-control]');
+    const controlText = control.querySelector('[data-motion-label]') ?? control;
     const label = scene.dataset.motion === 'aerial' ? 'aerial view' : 'field scene';
     let requestedPlayback;
     let visible = false;
@@ -65,7 +66,7 @@ if ('IntersectionObserver' in window) {
       if (!film.hasAttribute('src')) {
         film.src = mobile.matches ? film.dataset.smallSource : film.dataset.source;
       }
-      film.play().catch(() => { control.textContent = `Play ${label}`; });
+      film.play().catch(() => { controlText.textContent = `Play ${label}`; });
     }
 
     film.muted = true;
@@ -77,10 +78,10 @@ if ('IntersectionObserver' in window) {
     });
     film.addEventListener('playing', () => {
       scene.classList.add('has-played');
-      control.textContent = `Pause ${label}`;
+      controlText.textContent = `Pause ${label}`;
     });
-    film.addEventListener('pause', () => { control.textContent = `Play ${label}`; });
-    film.addEventListener('ended', () => { control.textContent = `Replay ${label}`; });
+    film.addEventListener('pause', () => { controlText.textContent = `Play ${label}`; });
+    film.addEventListener('ended', () => { controlText.textContent = `Replay ${label}`; });
     film.addEventListener('error', () => {
       scene.classList.remove('has-played');
       control.hidden = true;
