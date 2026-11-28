@@ -12,6 +12,8 @@ npm run dev
 
 The static build is written to `dist/`. The contact form uses the production contact service. To test sending locally, use `deploy/enquiries.py` with a disposable `STATE_DIRECTORY` and set `LUMIBION_ORIGIN` to the test site's origin. Forward `/api/enquiries` to port `8374` in the local test web server.
 
+The homepage films in `public/assets/cinema` are compressed, silent Seedance 2.5 exports from Higgsfield. The MP4s use frequent keyframes for scroll seeking. Keep the stills alongside the clips so the site can show them before loading motion or when visitors prefer reduced motion.
+
 ## Production
 
 Nginx serves `/var/www/lumibion/current`, a symlink to a static release. Upload a new build into a fresh directory under `/var/www/lumibion/releases/`, then change the symlink after validating the build. Keep the previous release for rollback. `deploy/nginx.conf` contains the production virtual hosts and `deploy/lumibion-enquiries.service` runs the contact inbox.

@@ -4,7 +4,7 @@
   --muted: #4c5549;
   --accent: #244432;
   --line: #d2d2c3;
-  --brass: #856636;
+  --brass: #745426;
   --panel: #f2efe4;
   --focus: #6c5027;
   --side: clamp(19px, 5vw, 76px);
@@ -146,3 +146,25 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 @media (max-width: 760px) {
   .literature { grid-template-columns: minmax(0,1fr) }
 }
+
+:root {
+  --paper: #efeddf;
+  --ink: #293429;
+  --muted: #4a5548;
+  --accent: #304633;
+  --line: #bdc0ad;
+  --panel: #e5e6d8;
+  --display: "Instrument Serif", Georgia, serif;
+  --header-height: 73px;
+}
+.site-header { background: #263025; color: #f5eedc; border-color: #495444 }
+.site-header .brand > span { color: #f8eed7 }
+.site-header .brand small { color: #ded7bd }
+.header-contact { background: transparent; color: #f7edd8; border-color: #a9a186 }
+.header-contact:hover { background: #3b4838 }
+.mobile-nav nav { background: #293427; color: #f6eedb; border-color: #6c7865 }
+.mobile-nav nav a { border-color: #6c7865 }
+.intro :focus-visible,.site-header :focus-visible,.plan-section :focus-visible,.root-controls :focus-visible { outline-color: #e3c483 }
+.research-header h1,.tour-header h1,.contact-layout h1,.programme h2,.research-band h2,.story-copy h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; line-height: .93 }
+.footer { background: #d9dccc }
+@media(max-width: 1000px) { :root { --header-height: 66px } }

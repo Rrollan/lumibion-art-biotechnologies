@@ -32,22 +32,23 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${description}">
-  <meta name="theme-color" content="#f9f8f0">
+  <meta name="theme-color" content="#263025">
   <link rel="canonical" href="${canonical}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lumibion.com/assets/botanical/field-photo.webp">
+  <meta property="og:image" content="https://lumibion.com/assets/cinema/wheat.webp">
   <title>${title}</title>
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.ico" sizes="any">
   <link rel="preload" href="${root}assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   ${home || active === 'research' ? `<link rel="preload" href="${root}assets/instrument-sans-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
-  <link rel="stylesheet" href="${root}assets/type.css">
-  <link rel="stylesheet" href="${root}assets/site.css">
-  <link rel="stylesheet" href="${root}assets/landing.css">
-  <script type="module" src="${root}assets/site.js"></script>
+  ${home ? `<link rel="preload" href="${root}assets/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
+  <link rel="stylesheet" href="${root}assets/type.css?v=__ASSET_VERSION__">
+  <link rel="stylesheet" href="${root}assets/site.css?v=__ASSET_VERSION__">
+  <link rel="stylesheet" href="${root}assets/landing.css?v=__ASSET_VERSION__">
+  <script type="module" src="${root}assets/site.js?v=__ASSET_VERSION__"></script>
 </head>
 <body class="${home ? 'home' : ''} ${active || ''}">
   <a class="skip-link" href="#main">Skip to content</a>
