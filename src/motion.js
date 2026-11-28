@@ -1,70 +1,86 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const journey = document.querySelector('[data-journey]');
 if (journey) {
+  const runway = journey.querySelector('[data-journey-runway]');
   const stage = journey.querySelector('[data-journey-stage]');
   const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
-  const frames = journey.querySelectorAll('[data-journey-frame]');
   const links = journey.querySelectorAll('[data-journey-link]');
-  const narrow = matchMedia('(max-width: 760px) and (min-height: 456px)');
-  let current = -1;
+  const maxStep = chapters.length - 1;
   let frameRequest;
-  let chosenChapter;
-  let choiceTimeout;
+  let active = -1;
+  let pinned = false;
+  let pinnedTop = 0;
 
-  journey.classList.add('has-journey');
+  function travel() {
+    return runway.offsetHeight - stage.offsetHeight;
+  }
 
-  function updateJourney() {
+  function renderProgress() {
     frameRequest = undefined;
-    const positions = chapters.map((chapter) => chapter.getBoundingClientRect().top);
-    const readingLine = narrow.matches
-      ? Math.min(innerHeight - 45, stage.getBoundingClientRect().bottom + 42)
-      : Math.max(116, innerHeight * .44);
-    const last = positions.length - 1;
-    const distance = positions[last] - positions[0];
-    const progress = Math.min(1, Math.max(0, (readingLine - positions[0]) / Math.max(1, distance)));
-    const band = reducedMotion.matches ? 0 : 20;
-    const next = chosenChapter ?? Math.max(0, positions.findLastIndex((top, index) =>
-      top <= readingLine + (index > current ? -band : band)));
+    if (!pinned) return;
 
-    stage.style.setProperty('--journey-progress', progress);
-    if (next === current) return;
+    const offset = pinnedTop - runway.getBoundingClientRect().top;
+    const step = Math.max(0, Math.min(maxStep, offset / travel() * maxStep));
+    const whole = Math.floor(step);
+    // Keep each chapter fully visible before using the middle of the scroll span for the transition.
+    const t = Math.max(0, Math.min(1, ((step - whole) - .24) / .52));
+    const position = whole + t * t * (3 - 2 * t);
+    stage.style.setProperty('--journey-offset', `${-position * 100}%`);
+    stage.style.setProperty('--journey-position', `${position * 100}%`);
 
-    frames.forEach((frame, index) => {
-      frame.classList.toggle('is-previous', !reducedMotion.matches && index === current);
-      frame.classList.toggle('is-active', index === next);
-    });
-    current = next;
-    links.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'step');
+    const index = Math.round(position);
+    if (index === active) return;
+    active = index;
+    chapters.forEach((chapter, i) => { chapter.inert = i !== index; });
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
   }
 
-  function scheduleJourney() {
-    frameRequest ??= requestAnimationFrame(updateJourney);
+  function scheduleProgress() {
+    if (pinned) frameRequest ??= requestAnimationFrame(renderProgress);
   }
 
-  function followScroll() {
-    if (chosenChapter === undefined) return;
-    clearTimeout(choiceTimeout);
-    chosenChapter = undefined;
-    scheduleJourney();
+  function setLayout() {
+    pinned = !reducedMotion.matches;
+    journey.classList.toggle('journey-pinned', pinned);
+    pinnedTop = parseFloat(getComputedStyle(stage).top) || 0;
+    pinned = pinned && stage.offsetHeight + pinnedTop + 16 <= innerHeight;
+    journey.classList.toggle('journey-pinned', pinned);
+    if (pinned) {
+      scheduleProgress();
+    } else {
+      active = -1;
+      chapters.forEach((chapter) => { chapter.inert = false; });
+      links.forEach((link) => link.removeAttribute('aria-current'));
+    }
+  }
+
+  function goToChapter(index, behavior) {
+    const runwayTop = runway.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: runwayTop - pinnedTop + travel() * index / maxStep, behavior });
+  }
+
+  function followChapterHash() {
+    if (!pinned) return;
+    const index = chapters.findIndex((chapter) => `#${chapter.id}` === location.hash);
+    if (index !== -1) goToChapter(index, 'instant');
   }
 
   links.forEach((link, index) => link.addEventListener('click', (event) => {
-    if (reducedMotion.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    chosenChapter = index;
-    clearTimeout(choiceTimeout);
-    choiceTimeout = setTimeout(followScroll, 840);
-    scheduleJourney();
+    if (!pinned || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const hash = link.getAttribute('href');
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    goToChapter(index, 'smooth');
   }));
-  addEventListener('wheel', followScroll, { passive: true });
-  addEventListener('touchstart', followScroll, { passive: true });
-  updateJourney();
-  addEventListener('scroll', scheduleJourney, { passive: true });
-  addEventListener('resize', scheduleJourney);
-  addEventListener('hashchange', scheduleJourney);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleJourney).observe(journey);
+  addEventListener('scroll', scheduleProgress, { passive: true });
+  addEventListener('resize', setLayout);
+  addEventListener('hashchange', followChapterHash);
+  reducedMotion.addEventListener('change', setLayout);
+  setLayout();
+  followChapterHash();
 }
 
 if ('IntersectionObserver' in window) {
@@ -72,17 +88,12 @@ if ('IntersectionObserver' in window) {
 
   document.querySelectorAll('[data-motion]').forEach((scene) => {
     const films = [...scene.querySelectorAll('video')];
-    const control = scene.querySelector('[data-motion-control]');
-    const controlText = control.querySelector('[data-motion-label]') ?? control;
-    const label = films.length > 1 ? 'background film' : 'field scene';
     let current = films[0];
-    let requestedPlayback;
     let visible = false;
     let switching = false;
 
     function canPlay() {
-      const enabled = requestedPlayback ?? (!reducedMotion.matches && !navigator.connection?.saveData);
-      return visible && enabled && !document.hidden;
+      return visible && !reducedMotion.matches && !navigator.connection?.saveData && !document.hidden;
     }
 
     function loadFilm(film) {
@@ -97,7 +108,7 @@ if ('IntersectionObserver' in window) {
         return;
       }
       loadFilm(current);
-      current.play().catch(() => { controlText.textContent = `Play ${label}`; });
+      current.play().catch(() => { /* The poster covers unavailable autoplay. */ });
     }
 
     async function alternate(film) {
@@ -120,7 +131,6 @@ if ('IntersectionObserver' in window) {
         film.classList.remove('is-current');
         incoming.classList.add('is-current');
         current = incoming;
-        controlText.textContent = `Pause ${label}`;
         setTimeout(() => {
           film.pause();
           film.currentTime = 0;
@@ -133,28 +143,18 @@ if ('IntersectionObserver' in window) {
       }
     }
 
-    control.hidden = false;
-    control.addEventListener('click', () => {
-      requestedPlayback = current.paused;
-      updatePlayback();
-    });
     films.forEach((film) => {
       film.muted = true;
       film.addEventListener('playing', () => {
         if (film !== current) return;
         film.classList.add('is-current');
         scene.classList.add('has-played');
-        controlText.textContent = `Pause ${label}`;
-      });
-      film.addEventListener('pause', () => {
-        if (film === current) controlText.textContent = `Play ${label}`;
       });
       film.addEventListener('timeupdate', () => { void alternate(film); });
       film.addEventListener('error', () => {
         if (film !== current) return;
         scene.classList.remove('has-played');
         film.classList.remove('is-current');
-        control.hidden = true;
       });
     });
     reducedMotion.addEventListener('change', updatePlayback);

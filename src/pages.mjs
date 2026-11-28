@@ -1,6 +1,6 @@
 import { landing, labArtwork } from './landing.mjs';
 import { icon } from './icons.mjs';
-import { enquiryControl } from './sl-controls.mjs';
+import { enquiryControl, studyDisclosure } from './sl-controls.mjs';
 
 const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-helix.webp" width="75" height="160" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
 
@@ -18,7 +18,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   const menuLinks = navigation.map(([href, name, symbol, current]) =>
     `<a href="${href}"${current ? ' aria-current="page"' : ''}>${icon(symbol)}${name}</a>`
   ).join('');
-  const libraryControl = home ? 'disclosure' : active === 'partnership' ? 'send' : '';
+  const libraryControl = active === 'research' ? 'disclosure' : active === 'partnership' ? 'send' : '';
   const contactLink = `<a class="header-contact" href="${root}partnership/">${icon('envelope')}Contact</a>`;
   return `<!doctype html>
 <html lang="en">
@@ -99,6 +99,7 @@ function studyPlan() {
       <p class="study-topic">${icon(symbol)}${topic}</p>
       <h3>${title}</h3>
       <p>${copy}</p>
+      ${symbol === 'compare' ? `<div class="study-groups">${studyDisclosure('<dl><div><dt>Control group</dt><dd>Plants without the study material.</dd></div><div><dt>Experimental group</dt><dd>Plants with the study material.</dd></div></dl>')}</div>` : ''}
     </article>`).join('')}
   </div>`;
 }
@@ -121,6 +122,12 @@ export const research = shell({
       <section class="programme" id="programme" aria-labelledby="programme-title">
         <h2 id="programme-title">Study plan</h2>
         ${studyPlan()}
+      </section>
+      <section class="literature programme" id="preliminary-trials" aria-labelledby="preliminary-title">
+        <div><h2 id="preliminary-title">Preliminary trials</h2></div>
+        <div>
+          <p>Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium. In our preliminary trials, wheat, rye, and oats showed the strongest response to our product. We also saw promising responses in amaranth, sunflowers, and other crops.</p>
+        </div>
       </section>
       <section class="literature programme" aria-labelledby="literature-title">
         <div>

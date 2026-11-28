@@ -1,24 +1,22 @@
 import { icon } from './icons.mjs';
-import { studyDisclosure } from './sl-controls.mjs';
 const chapters = [
   {
-    id: 'lab', label: 'Laboratory', title: 'One soil microbe',
-    copy: [
-      'Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium.',
-      'Among major agricultural crops, cereals—such as wheat, rye, and oats—show the greatest response to our product.',
-      'Furthermore, a series of preliminary trials has demonstrated excellent results with dicotyledonous plants as well, including amaranth, sunflowers, and a variety of other agricultural crops.',
-    ],
-    link: ['./research/', 'Read the research plan'],
+    id: 'lab', label: 'Laboratory', title: 'It starts in the soil',
+    copy: 'Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium.',
+    link: ['./research/#preliminary-trials', 'Read the research notes'],
+    image: 'illustrations/lab-bench.webp', width: 1200, height: 800,
   },
   {
-    id: 'trial', label: 'Controlled study', title: 'Measure nutrient uptake',
-    copy: ['Compare nutrient uptake and early growth with and without the study material.'],
-    comparison: true,
+    id: 'trial', label: 'Controlled study', title: 'Measure what changes',
+    copy: 'Compare nutrient uptake and early growth in control and experimental groups.',
+    link: ['./research/#programme', 'See the study plan'],
+    image: 'illustrations/wheat-seedlings.webp', width: 1200, height: 800,
   },
   {
-    id: 'field', label: 'Field pilot', title: 'Test across plots',
-    copy: ['If a response repeats in the lab, check whether it holds in the field.'],
-    link: ['#roadmap', 'Continue to the field'],
+    id: 'field', label: 'Field pilot', title: 'Take it into the field',
+    copy: 'A field pilot would test whether promising responses hold across plots.',
+    link: ['#roadmap', 'See the field pilot'],
+    image: 'field/open-field-tractor-hd.webp', width: 1600, height: 900,
   },
 ];
 
@@ -38,43 +36,29 @@ function partnerLinks() {
   </div>`;
 }
 
-function comparison() {
-  return studyDisclosure('<dl><div><dt>Comparison group</dt><dd>Plants without the study material.</dd></div><div><dt>Study group</dt><dd>Plants with the study material.</dd></div></dl>');
-}
-
 function researchJourney() {
   return `<section class="research-section wrap" id="research" aria-labelledby="research-title" data-journey>
-    <div class="research-heading">
+    <div class="research-heading" id="approach">
       <h2 id="research-title">From lab to field</h2>
-      <p id="approach">Seeking partners for an independent study.</p>
     </div>
-    <div class="journey-layout">
+    <div class="journey-runway" data-journey-runway>
       <div class="journey-stage" data-journey-stage>
-        <div class="journey-art" aria-hidden="true">
-          <div class="journey-frame journey-frame-lab is-active" data-journey-frame>
-            <img src="./assets/illustrations/lab-bench.webp" alt="" width="1200" height="800" loading="lazy">
-          </div>
-          <div class="journey-frame journey-frame-trial" data-journey-frame>
-            <img src="./assets/illustrations/wheat-seedlings.webp" alt="" width="1200" height="800" loading="lazy">
-          </div>
-          <div class="journey-frame journey-frame-field" data-journey-frame>
-            <img src="./assets/field/open-field-tractor-hd.webp" alt="" width="1600" height="900" loading="lazy">
+        <nav class="journey-navigation" aria-label="Research journey">
+          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><img src="./assets/illustrations/journey-${id}.webp" alt="" width="144" height="144" loading="lazy">${label}</a></li>`).join('')}</ol>
+          <div class="journey-rail" aria-hidden="true"></div>
+        </nav>
+        <div class="journey-window">
+          <div class="journey-track" data-journey-track>
+            ${chapters.map(({id,title,copy,link,image,width,height}) => `<article class="journey-chapter journey-${id}" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
+              <div class="journey-caption">
+                <h3 id="chapter-title-${id}">${title}</h3>
+                <p>${copy}</p>
+                <a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>
+              </div>
+              <div class="journey-figure"><img src="./assets/${image}" alt="" width="${width}" height="${height}" loading="lazy"></div>
+            </article>`).join('')}
           </div>
         </div>
-        <nav class="journey-navigation" aria-label="Research journey">
-          <div class="journey-rail" aria-hidden="true"></div>
-          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><span class="journey-icon"><img src="./assets/illustrations/journey-${id}.webp" alt="" width="144" height="144" loading="lazy"></span><span>${label}</span></a></li>`).join('')}</ol>
-        </nav>
-      </div>
-      <div class="journey-chapters">
-        ${chapters.map(({id,title,copy,link,comparison:hasComparison}) => `<article class="journey-chapter" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
-          <div class="journey-chapter-body">
-            <h3 id="chapter-title-${id}">${title}</h3>
-            <div class="journey-chapter-copy">${copy.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
-            ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>` : ''}
-            ${hasComparison ? comparison() : ''}
-          </div>
-        </article>`).join('')}
       </div>
     </div>
   </section>`;
@@ -95,7 +79,6 @@ export function landing() {
           <a class="l-action" href="#research">Explore the research ${icon('arrowDown')}</a>
         </div>
       </div>
-      <button class="intro-playback" type="button" data-motion-control hidden><span data-motion-label>Play background film</span></button>
     </section>
 
     ${researchJourney()}
@@ -106,7 +89,6 @@ export function landing() {
         <video muted playsinline loop preload="none" data-source="./assets/field/open-field-sunset-hd.mp4" data-small-source="./assets/field/open-field-sunset-hd-small.mp4" aria-hidden="true"></video>
         <div class="field-caption wrap">
           <div><h2 id="plan-title">The field pilot</h2><p>We’re exploring a pilot in the Netherlands and looking for growers to help choose a site.</p></div>
-          <button type="button" class="motion-control" data-motion-control hidden>Play field scene</button>
         </div>
       </figure>
     </section>
