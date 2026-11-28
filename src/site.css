@@ -45,7 +45,7 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 @supports (backdrop-filter: blur(1px)) {
   .site-header { background: #f9f5e8db; backdrop-filter: blur(16px) saturate(1.1) }
 }
-.header-inner.wrap { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; min-height: var(--header-height); align-items: center; gap: 13px; padding: 0 7px 0 13px }
+.header-inner.wrap { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; min-height: var(--header-height); align-items: center; gap: 13px; padding: 0 7px 0 11px }
 .brand { display: inline-flex; align-items: center; width: fit-content; gap: 10px; white-space: nowrap }
 .brand img { width: 42px; height: 58px; object-fit: contain }
 .brand > span { color: #282b24; font: 665 clamp(19px,1.8vw,25px)/1 var(--body); letter-spacing: .105em }
@@ -162,10 +162,13 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 }
 
 
-.site-header .brand { gap: 6px }
-.site-header .brand img { width: 24px; height: 35px }
-.site-header .brand > span { font-size: 16px; color: var(--ink) }
-.site-header .brand small { color: #4e5841 }
+.site-header .brand { gap: 8px }
+.site-header .brand img {
+  width: 34px;
+  height: 46px;
+}
+.site-header .brand > span { font-size: clamp(18px,1.7vw,20px); font-weight: 700; color: var(--ink); letter-spacing: .075em }
+.site-header .brand small { margin-top: 4px; font-size: .54rem; color: #4e5841; letter-spacing: .105em }
 .header-contact { min-height: 36px; background: #25331e; color: #fff9e9; border-color: transparent; border-radius: 999px; padding: 6px 12px; gap: 7px }
 .header-contact:hover { background: #3d5230 }
 .plan-section :focus-visible { outline-color: #f5d99a }

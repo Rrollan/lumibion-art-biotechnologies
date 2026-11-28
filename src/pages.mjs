@@ -2,7 +2,7 @@ import { landing, labArtwork } from './landing.mjs';
 import { icon } from './icons.mjs';
 import { enquiryControl } from './sl-controls.mjs';
 
-const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-emblem.webp" width="48" height="60" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
+const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-helix.webp" width="75" height="160" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
 
 const button = (url, label, variant = 'solid', symbol = 'arrowRight') => `<a class="button ${variant}" href="${url}">${label}${icon(symbol)}</a>`;
 function shell({ title, description, root = './', active, body, home = false }) {
@@ -34,8 +34,8 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://lumibion.com/assets/field/aerial-wheat.webp">
   <title>${title}</title>
-  <link rel="icon" href="${root}assets/lumibion-gold-favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="${root}assets/lumibion-gold-favicon.ico" sizes="any">
+  <link rel="icon" href="${root}assets/lumibion-helix-favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="${root}assets/lumibion-helix-favicon.ico" sizes="any">
   <link rel="preload" href="${root}assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   ${home || active === 'research' ? `<link rel="preload" href="${root}assets/instrument-sans-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
   <link rel="preload" href="${root}assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
@@ -89,7 +89,7 @@ export function makeHome() {
 
 const researchPanels = [
   ['sample', 'Trial material', 'Use a consistent sample', 'Prepare comparable material for each repeat and document what goes into the study.'],
-  ['compare', 'Controlled study', 'Measure the plant response', 'With a research partner, compare nutrient uptake and early growth in plants with and without the study material.'],
+  ['compare', 'Controlled Study', 'Assessing Plant Response', 'Together with your research partner, compare the nutrient uptake and early growth metrics of plants in the control and experimental groups.'],
   ['field', 'Field pilot', 'Check that it repeats', 'If the lab study supports a pilot, agree on the crop, site and measurements with growers.'],
 ];
 

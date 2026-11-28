@@ -3,17 +3,21 @@ import { studyDisclosure } from './sl-controls.mjs';
 const chapters = [
   {
     id: 'lab', label: 'Laboratory', title: 'One soil microbe',
-    copy: 'We’re studying <i>Nostoc commune</i>, a soil cyanobacterium, with wheat and barley as candidate crops.',
+    copy: [
+      'Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium.',
+      'Among major agricultural crops, cereals—such as wheat, rye, and oats—show the greatest response to our product.',
+      'Furthermore, a series of preliminary trials has demonstrated excellent results with dicotyledonous plants as well, including amaranth, sunflowers, and a variety of other agricultural crops.',
+    ],
     link: ['./research/', 'Read the research plan'],
   },
   {
     id: 'trial', label: 'Controlled study', title: 'Measure nutrient uptake',
-    copy: 'Compare nutrient uptake and early growth with and without the study material.',
+    copy: ['Compare nutrient uptake and early growth with and without the study material.'],
     comparison: true,
   },
   {
     id: 'field', label: 'Field pilot', title: 'Test across plots',
-    copy: 'If a response repeats in the lab, check whether it holds in the field.',
+    copy: ['If a response repeats in the lab, check whether it holds in the field.'],
     link: ['#roadmap', 'Continue to the field'],
   },
 ];
@@ -66,7 +70,7 @@ function researchJourney() {
         ${chapters.map(({id,title,copy,link,comparison:hasComparison}) => `<article class="journey-chapter" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
           <div class="journey-chapter-body">
             <h3 id="chapter-title-${id}">${title}</h3>
-            <p>${copy}</p>
+            <div class="journey-chapter-copy">${copy.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
             ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>` : ''}
             ${hasComparison ? comparison() : ''}
           </div>
@@ -87,7 +91,7 @@ export function landing() {
       <div class="wrap intro-grid">
         <div class="intro-copy">
           <h1 id="hero-title">What feeds a crop?</h1>
-          <p>Can a soil microbe help wheat and barley take up nutrients?</p>
+          <p>Can a soil microbe help wheat and barley take up nutrients? We are developing technologies that confirm this.</p>
           <a class="l-action" href="#research">Explore the research ${icon('arrowDown')}</a>
         </div>
       </div>

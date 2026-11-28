@@ -30,7 +30,7 @@ const typeCss = ['normal', 'italic'].map((style) => {
 }).join('\n') + '\n' + generateFontFace(preferred, { name: 'Instrument Sans fallback', font: 'Arial', metrics: local });
 const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-condensed.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}';
 
-const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
+const images = ['lumibion-emblem.webp', 'lumibion-helix.webp', 'lumibion-helix-favicon.png', 'lumibion-helix-favicon.ico'];
 const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp', 'journey-lab.webp', 'journey-trial.webp', 'journey-field.webp', 'research-cta.webp'];
 const fieldFiles = ['open-field-tractor-hd.webp', 'open-field-sunset-hd.webp', 'open-field-sunset-hd.mp4', 'open-field-sunset-hd-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4', 'wheat-seasons.webp', 'wheat-seasons-hd.mp4', 'wheat-seasons-hd-small.mp4', 'wheat-closeup-hd.mp4', 'wheat-closeup-hd-small.mp4'];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
