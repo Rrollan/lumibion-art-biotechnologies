@@ -1,5 +1,6 @@
 import { landing, labArtwork } from './landing.mjs';
 import { icon } from './icons.mjs';
+import { enquiryControl } from './sl-controls.mjs';
 
 const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-emblem.webp" width="48" height="60" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
 
@@ -17,6 +18,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   const menuLinks = navigation.map(([href, name, symbol, current]) =>
     `<a href="${href}"${current ? ' aria-current="page"' : ''}>${icon(symbol)}${name}</a>`
   ).join('');
+  const libraryControl = home ? 'disclosure' : active === 'partnership' ? 'send' : '';
   const contactLink = `<a class="header-contact" href="${root}partnership/">${icon('envelope')}Contact</a>`;
   return `<!doctype html>
 <html lang="en">
@@ -38,6 +40,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   ${home || active === 'research' ? `<link rel="preload" href="${root}assets/instrument-sans-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
   <link rel="preload" href="${root}assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/type.css?v=__ASSET_VERSION__">
+  ${libraryControl ? `<link rel="stylesheet" href="${root}assets/sl-ui/${libraryControl}/buttons.css?v=__ASSET_VERSION__">` : ''}
   <link rel="stylesheet" href="${root}assets/site.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/landing.css?v=__ASSET_VERSION__">
   <script type="module" src="${root}assets/site.js?v=__ASSET_VERSION__"></script>
@@ -206,6 +209,7 @@ export const partnership = shell({
         </div>
         <p class="form-note" id="form-note">We use these details to respond to your enquiry and keep submissions for up to 90 days.</p>
         <button class="button solid" type="submit" aria-describedby="form-note">Send enquiry${icon('send')}</button>
+        ${enquiryControl()}
         <p class="form-status" role="status"></p>
       </form>
     </section>`

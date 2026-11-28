@@ -9,46 +9,94 @@ menu?.addEventListener('keydown', (event) => {
 
 if (document.querySelector('.intro-grid')) import(`./motion.js${new URL(import.meta.url).search}`);
 
+const disclosure = document.querySelector('[data-sl-disclosure]');
+if (disclosure) {
+  import('./sl-ui/disclosure/buttons.js').then(() => {
+    const root = disclosure.querySelector('.sl-component');
+    function showLabel({ expanded }) {
+      const text = expanded ? 'Hide study groups' : 'Show study groups';
+      root.querySelector('[data-action]').setAttribute('aria-label', text);
+      root.querySelector('[data-label]').textContent = text;
+    }
+    window.SLComponent.mount(root, { onChange: showLabel });
+    showLabel({ expanded: false });
+    disclosure.parentElement.querySelector('[data-disclosure-fallback]').hidden = true;
+    disclosure.hidden = false;
+  }).catch(() => { /* Keep the native disclosure if the library cannot load. */ });
+}
+
 const enquiry = document.querySelector('[data-enquiry]');
 if (enquiry) {
   const topic = enquiry.elements.namedItem('topic');
-  const status = enquiry.querySelector('[role="status"]');
+  const status = enquiry.querySelector('.form-status');
   const submit = enquiry.querySelector('[type="submit"]');
+  const sendWidget = enquiry.querySelector('[data-sl-send]');
   const requestedTopic = new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some((option) => option.value === requestedTopic)) topic.value = requestedTopic;
+  let sendControl;
 
-  enquiry.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
+  async function sendEnquiry({ signal } = {}) {
+    status.textContent = '';
+    if (!enquiry.reportValidity()) throw new DOMException('Invalid fields', 'AbortError');
     for (const field of ['name', 'message']) {
       const input = enquiry.elements.namedItem(field);
       if (!input.value.trim()) {
         status.textContent = 'Enter your name and a message.';
         input.focus();
-        return;
+        throw new DOMException('Empty fields', 'AbortError');
       }
     }
-    submit.disabled = true;
-    status.textContent = 'Sending…';
 
+    if (!sendControl) status.textContent = 'Sending…';
+    let response;
     try {
-      const response = await fetch(enquiry.action, {
+      response = await fetch(enquiry.action, {
         method: 'POST',
         body: new URLSearchParams(new FormData(enquiry)),
         headers: { Accept: 'application/json' },
+        signal,
       });
-      if (response.ok) {
-        const selection = topic.value;
-        enquiry.reset();
-        topic.value = selection;
-        status.textContent = 'Your enquiry was sent. Thank you.';
-      } else {
-        status.textContent = response.status === 429 ? 'Too many attempts. Please wait and try again.' : 'Your enquiry could not be sent. Please check the fields and try again.';
-      }
+    } catch (error) {
+      status.textContent = error.name === 'AbortError'
+        ? 'Sending cancelled.'
+        : 'Connection lost. Your message is still here. Please try again.';
+      throw error;
+    }
+
+    if (!response.ok) {
+      status.textContent = response.status === 429
+        ? 'Too many attempts. Please wait and try again.'
+        : 'Your enquiry could not be sent. Please check the fields and try again.';
+      throw new Error('The enquiry was rejected');
+    }
+
+    const selection = topic.value;
+    enquiry.reset();
+    topic.value = selection;
+    status.textContent = 'Your enquiry was sent. Thank you.';
+  }
+
+  enquiry.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sendControl) {
+      await sendControl.start();
+      return;
+    }
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      await sendEnquiry();
     } catch {
-      status.textContent = 'Connection lost. Your message is still here. Please try again.';
+      // The form reports validation and server errors next to the submit button.
     } finally {
       submit.disabled = false;
     }
   });
+
+  import('./sl-ui/send/buttons.js').then(() => {
+    if (submit.disabled) return;
+    sendControl = window.SLComponent.mount(sendWidget.querySelector('.sl-component'), { onSend: sendEnquiry });
+    submit.hidden = true;
+    sendWidget.hidden = false;
+  }).catch(() => { /* Keep the native submit button if the library cannot load. */ });
 }

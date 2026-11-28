@@ -8,6 +8,8 @@ if (journey) {
   const narrow = matchMedia('(max-width: 760px) and (min-height: 456px)');
   let current = -1;
   let frameRequest;
+  let chosenChapter;
+  let choiceTimeout;
 
   journey.classList.add('has-journey');
 
@@ -20,13 +22,18 @@ if (journey) {
     const last = positions.length - 1;
     const distance = positions[last] - positions[0];
     const progress = Math.min(1, Math.max(0, (readingLine - positions[0]) / Math.max(1, distance)));
-    const next = Math.max(0, positions.findLastIndex((top) => top <= readingLine));
+    const band = reducedMotion.matches ? 0 : 20;
+    const next = chosenChapter ?? Math.max(0, positions.findLastIndex((top, index) =>
+      top <= readingLine + (index > current ? -band : band)));
 
     stage.style.setProperty('--journey-progress', progress);
     if (next === current) return;
 
+    frames.forEach((frame, index) => {
+      frame.classList.toggle('is-previous', !reducedMotion.matches && index === current);
+      frame.classList.toggle('is-active', index === next);
+    });
     current = next;
-    frames.forEach((frame, index) => frame.classList.toggle('is-active', index === current));
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
@@ -37,6 +44,22 @@ if (journey) {
     frameRequest ??= requestAnimationFrame(updateJourney);
   }
 
+  function followScroll() {
+    if (chosenChapter === undefined) return;
+    clearTimeout(choiceTimeout);
+    chosenChapter = undefined;
+    scheduleJourney();
+  }
+
+  links.forEach((link, index) => link.addEventListener('click', (event) => {
+    if (reducedMotion.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    chosenChapter = index;
+    clearTimeout(choiceTimeout);
+    choiceTimeout = setTimeout(followScroll, 840);
+    scheduleJourney();
+  }));
+  addEventListener('wheel', followScroll, { passive: true });
+  addEventListener('touchstart', followScroll, { passive: true });
   updateJourney();
   addEventListener('scroll', scheduleJourney, { passive: true });
   addEventListener('resize', scheduleJourney);
@@ -48,43 +71,91 @@ if ('IntersectionObserver' in window) {
   const mobile = matchMedia('(max-width: 680px)');
 
   document.querySelectorAll('[data-motion]').forEach((scene) => {
-    const film = scene.querySelector('video');
+    const films = [...scene.querySelectorAll('video')];
     const control = scene.querySelector('[data-motion-control]');
     const controlText = control.querySelector('[data-motion-label]') ?? control;
-    const label = scene.dataset.motion === 'aerial' ? 'aerial view' : 'field scene';
+    const label = films.length > 1 ? 'background film' : 'field scene';
+    let current = films[0];
     let requestedPlayback;
     let visible = false;
+    let switching = false;
 
-    function updatePlayback() {
+    function canPlay() {
       const enabled = requestedPlayback ?? (!reducedMotion.matches && !navigator.connection?.saveData);
-      if (!visible || !enabled || document.hidden) {
-        film.pause();
-        return;
-      }
-      if (film.ended) return;
-
-      if (!film.hasAttribute('src')) {
-        film.src = mobile.matches ? film.dataset.smallSource : film.dataset.source;
-      }
-      film.play().catch(() => { controlText.textContent = `Play ${label}`; });
+      return visible && enabled && !document.hidden;
     }
 
-    film.muted = true;
+    function loadFilm(film) {
+      if (film.hasAttribute('src')) return;
+      film.preload = 'auto';
+      film.src = mobile.matches ? film.dataset.smallSource : film.dataset.source;
+    }
+
+    function updatePlayback() {
+      if (!canPlay()) {
+        films.forEach((film) => film.pause());
+        return;
+      }
+      loadFilm(current);
+      current.play().catch(() => { controlText.textContent = `Play ${label}`; });
+    }
+
+    async function alternate(film) {
+      if (film !== current || films.length < 2 || !canPlay() || switching) return;
+      const remaining = film.duration - film.currentTime;
+      if (!Number.isFinite(remaining) || remaining > 8) return;
+
+      const incoming = films.find((candidate) => candidate !== film);
+      loadFilm(incoming);
+      if (remaining > 1.25 || incoming.readyState < HTMLMediaElement.HAVE_CURRENT_DATA || incoming.error) return;
+
+      switching = true;
+      try {
+        await incoming.play();
+        if (!canPlay()) {
+          incoming.pause();
+          return;
+        }
+        film.classList.add('is-outgoing');
+        film.classList.remove('is-current');
+        incoming.classList.add('is-current');
+        current = incoming;
+        controlText.textContent = `Pause ${label}`;
+        setTimeout(() => {
+          film.pause();
+          film.currentTime = 0;
+          film.classList.remove('is-outgoing');
+        }, reducedMotion.matches ? 0 : 950);
+      } catch {
+        incoming.pause();
+      } finally {
+        switching = false;
+      }
+    }
+
     control.hidden = false;
     control.addEventListener('click', () => {
-      requestedPlayback = film.paused;
-      if (film.ended) film.currentTime = 0;
+      requestedPlayback = current.paused;
       updatePlayback();
     });
-    film.addEventListener('playing', () => {
-      scene.classList.add('has-played');
-      controlText.textContent = `Pause ${label}`;
-    });
-    film.addEventListener('pause', () => { controlText.textContent = `Play ${label}`; });
-    film.addEventListener('ended', () => { controlText.textContent = `Replay ${label}`; });
-    film.addEventListener('error', () => {
-      scene.classList.remove('has-played');
-      control.hidden = true;
+    films.forEach((film) => {
+      film.muted = true;
+      film.addEventListener('playing', () => {
+        if (film !== current) return;
+        film.classList.add('is-current');
+        scene.classList.add('has-played');
+        controlText.textContent = `Pause ${label}`;
+      });
+      film.addEventListener('pause', () => {
+        if (film === current) controlText.textContent = `Play ${label}`;
+      });
+      film.addEventListener('timeupdate', () => { void alternate(film); });
+      film.addEventListener('error', () => {
+        if (film !== current) return;
+        scene.classList.remove('has-played');
+        film.classList.remove('is-current');
+        control.hidden = true;
+      });
     });
     reducedMotion.addEventListener('change', updatePlayback);
     document.addEventListener('visibilitychange', updatePlayback);

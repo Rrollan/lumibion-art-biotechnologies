@@ -31,14 +31,21 @@ const typeCss = ['normal', 'italic'].map((style) => {
 const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-condensed.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}';
 
 const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
-const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp'];
-const fieldFiles = ['open-field-tractor.webp', 'open-field-sunset.webp', 'open-field-sunset.mp4', 'open-field-sunset-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4'];
+const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp', 'journey-lab.webp', 'journey-trial.webp', 'journey-field.webp', 'research-cta.webp'];
+const fieldFiles = ['open-field-tractor.webp', 'open-field-sunset.webp', 'open-field-sunset.mp4', 'open-field-sunset-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4', 'wheat-seasons.webp', 'wheat-seasons.mp4', 'wheat-seasons-small.mp4', 'wheat-closeup.mp4', 'wheat-closeup-small.mp4'];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
 
 await mkdir(asset('botanical/'), { recursive: true });
 await mkdir(asset('illustrations/'), { recursive: true });
 await mkdir(asset('field/'), { recursive: true });
+const slVariants = ['disclosure', 'send'];
+const slAssets = ['buttons.js', 'buttons.css', 'instrument-sans-variable.woff2', 'LICENSE', 'OFL.txt'];
+await Promise.all(slVariants.map((variant) => mkdir(asset(`sl-ui/${variant}/`), { recursive: true })));
 await Promise.all([
+  ...slVariants.flatMap((variant) => slAssets.map((name) => {
+    const file = `sl-ui/${variant}/${name}`;
+    return copyFile(new URL(`./vendor/${file}`, import.meta.url), asset(file));
+  })),
   ...images.map((name) => copyFile(publicFile('assets/' + name), asset(name))),
   ...illustrationFiles.map((name) => copyFile(publicFile('assets/illustrations/' + name), asset('illustrations/' + name))),
   ...fieldFiles.map((name) => copyFile(publicFile('assets/field/' + name), asset('field/' + name))),

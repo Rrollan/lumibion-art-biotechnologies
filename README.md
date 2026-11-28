@@ -12,7 +12,9 @@ npm run dev
 
 The static build is written to `dist/`. The contact form uses the production contact service. To test sending locally, use `deploy/enquiries.py` with a disposable `STATE_DIRECTORY` and set `LUMIBION_ORIGIN` to the test site's origin. Forward `/api/enquiries` to port `8374` in the local test web server.
 
-The images in `public/assets/illustrations` were created with ImageGen. The home page research journey changes scenes with scroll position and supports direct chapter links. The aerial wheat time-lapse and 24-second tractor loop in `public/assets/field` were generated in Higgsfield with Seedance 2.5. Each scene loads when visible, plays a smaller file on mobile, and can be paused. The aerial sequence ends on the ripe field. Click or tap the image to pause, resume, or replay it. With reduced motion enabled, both scenes show a still until visitors choose to play them.
+The images in `public/assets/illustrations` were created with ImageGen. The home page research journey changes scenes with scroll position and supports direct chapter links. The two 25-second hero films in `public/assets/field` alternate in a loop. The first edits the supplied upscaled aerial footage with a close-up generated in Seedance 2.5. The second is a separate Seedance field glide. The hero and 24-second tractor loop pause offscreen and use separate mobile encodes. With reduced motion enabled, films wait for visitors to start them. Click or tap the hero image to pause or resume it.
+
+The expanding study-group panel uses SL UI Library `matte-buttons-details-disclosure-v11` (`buttons-details-disclosure-v11`). The contact form uses `matte-buttons-send-message-v11` (`buttons-send-message-v11`) with the site’s enquiry endpoint. The original exports and their licenses are in `vendor/sl-ui`.
 
 ## Production
 

@@ -1,18 +1,19 @@
 import { icon } from './icons.mjs';
+import { studyDisclosure } from './sl-controls.mjs';
 const chapters = [
   {
-    id: 'lab', symbol: 'microscope', label: 'Laboratory', title: 'Start with one soil microbe',
-    copy: 'Our first candidate is <i>Nostoc commune</i>, a cyanobacterium found in soil. Wheat and barley are candidate crops.',
+    id: 'lab', label: 'Laboratory', title: 'One soil microbe',
+    copy: 'We’re studying <i>Nostoc commune</i>, a soil cyanobacterium, with wheat and barley as candidate crops.',
     link: ['./research/', 'Read the research plan'],
   },
   {
-    id: 'trial', symbol: 'compare', label: 'Controlled study', title: 'Measure nutrient uptake',
-    copy: 'Compare nutrient uptake and early growth in two groups raised under the same conditions.',
+    id: 'trial', label: 'Controlled study', title: 'Measure nutrient uptake',
+    copy: 'Compare nutrient uptake and early growth with and without the study material.',
     comparison: true,
   },
   {
-    id: 'field', symbol: 'field', label: 'Field pilot', title: 'Test across field plots',
-    copy: 'If a response repeats in the lab, a field pilot would check whether it holds across plots.',
+    id: 'field', label: 'Field pilot', title: 'Test across plots',
+    copy: 'If a response repeats in the lab, check whether it holds in the field.',
     link: ['#roadmap', 'Continue to the field'],
   },
 ];
@@ -34,17 +35,14 @@ function partnerLinks() {
 }
 
 function comparison() {
-  return `<details class="journey-comparison">
-    <summary>What will we compare?<span>${icon('plus')}${icon('minus')}</span></summary>
-    <dl><div><dt>Comparison group</dt><dd>Plants without the study material.</dd></div><div><dt>Study group</dt><dd>Plants with the study material.</dd></div></dl>
-  </details>`;
+  return studyDisclosure('<dl><div><dt>Comparison group</dt><dd>Plants without the study material.</dd></div><div><dt>Study group</dt><dd>Plants with the study material.</dd></div></dl>');
 }
 
 function researchJourney() {
   return `<section class="research-section wrap" id="research" aria-labelledby="research-title" data-journey>
     <div class="research-heading">
       <h2 id="research-title">From lab to field</h2>
-      <p id="approach">Study in development. Seeking independent research partners.</p>
+      <p id="approach">Seeking partners for an independent study.</p>
     </div>
     <div class="journey-layout">
       <div class="journey-stage" data-journey-stage>
@@ -61,13 +59,12 @@ function researchJourney() {
         </div>
         <nav class="journey-navigation" aria-label="Research journey">
           <div class="journey-rail" aria-hidden="true"></div>
-          <ol>${chapters.map(({id,label,symbol}) => `<li><a href="#chapter-${id}" data-journey-link><span class="journey-icon">${icon(symbol)}</span>${label}</a></li>`).join('')}</ol>
+          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><span class="journey-icon"><img src="./assets/illustrations/journey-${id}.webp" alt="" width="144" height="144" loading="lazy"></span><span>${label}</span></a></li>`).join('')}</ol>
         </nav>
       </div>
       <div class="journey-chapters">
-        ${chapters.map(({id,label,title,copy,link,comparison:hasComparison}) => `<article class="journey-chapter" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
+        ${chapters.map(({id,title,copy,link,comparison:hasComparison}) => `<article class="journey-chapter" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
           <div class="journey-chapter-body">
-            <p class="journey-label">${label}</p>
             <h3 id="chapter-title-${id}">${title}</h3>
             <p>${copy}</p>
             ${link ? `<a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>` : ''}
@@ -83,8 +80,9 @@ export function landing() {
   return `
     <section class="intro" aria-labelledby="hero-title" data-motion="aerial">
       <div class="intro-media" aria-hidden="true">
-        <img src="./assets/field/aerial-wheat.webp" alt="" width="1280" height="720" fetchpriority="high">
-        <video muted playsinline preload="none" data-source="./assets/field/aerial-wheat.mp4" data-small-source="./assets/field/aerial-wheat-small.mp4"></video>
+        <img src="./assets/field/wheat-seasons.webp" alt="" width="1600" height="900" fetchpriority="high">
+        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-seasons.mp4" data-small-source="./assets/field/wheat-seasons-small.mp4"></video>
+        <video muted playsinline loop preload="none" data-source="./assets/field/wheat-closeup.mp4" data-small-source="./assets/field/wheat-closeup-small.mp4"></video>
       </div>
       <div class="wrap intro-grid">
         <div class="intro-copy">
@@ -93,7 +91,7 @@ export function landing() {
           <a class="l-action" href="#research">Explore the research ${icon('arrowDown')}</a>
         </div>
       </div>
-      <button class="intro-playback" type="button" data-motion-control hidden><span data-motion-label>Play aerial view</span></button>
+      <button class="intro-playback" type="button" data-motion-control hidden><span data-motion-label>Play background film</span></button>
     </section>
 
     ${researchJourney()}
