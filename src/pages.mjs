@@ -89,7 +89,7 @@ export function makeHome() {
 
 const researchPanels = [
   ['sample', 'Trial material', 'Use a consistent sample', 'Prepare comparable material for each repeat and document what goes into the study.'],
-  ['compare', 'Controlled Study', 'Assessing Plant Response', 'Together with your research partner, compare the nutrient uptake and early growth metrics of plants in the control and experimental groups.'],
+  ['compare', 'Controlled Study', 'Assessing Plant Response', 'Compare the nutrient uptake and early growth metrics of plants in the control and experimental groups.'],
   ['field', 'Field pilot', 'Check that it repeats', 'If the lab study supports a pilot, agree on the crop, site and measurements with growers.'],
 ];
 
