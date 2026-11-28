@@ -1,22 +1,22 @@
 import { icon } from './icons.mjs';
 const chapters = [
   {
-    id: 'lab', label: 'Laboratory', title: 'It starts in the soil',
+    id: 'lab', label: 'The lab', title: 'It starts in the soil',
     copy: 'Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium.',
     link: ['./research/#preliminary-trials', 'Read the research notes'],
-    image: 'illustrations/lab-bench.webp', width: 1200, height: 800,
+    image: 'research-lab.webp', width: 1080, height: 838,
   },
   {
-    id: 'trial', label: 'Controlled study', title: 'Measure what changes',
+    id: 'trial', label: 'The study', title: 'Measure what changes',
     copy: 'Compare nutrient uptake and early growth in control and experimental groups.',
     link: ['./research/#programme', 'See the study plan'],
-    image: 'illustrations/wheat-seedlings.webp', width: 1200, height: 800,
+    image: 'research-study.webp', width: 890, height: 1040,
   },
   {
-    id: 'field', label: 'Field pilot', title: 'Take it into the field',
+    id: 'field', label: 'The field', title: 'Take it into the field',
     copy: 'A field pilot would test whether promising responses hold across plots.',
     link: ['#roadmap', 'See the field pilot'],
-    image: 'field/open-field-tractor-hd.webp', width: 1600, height: 900,
+    image: 'research-plots.webp', width: 1280, height: 960, film: true,
   },
 ];
 
@@ -44,18 +44,24 @@ function researchJourney() {
     <div class="journey-runway" data-journey-runway>
       <div class="journey-stage" data-journey-stage>
         <nav class="journey-navigation" aria-label="Research journey">
-          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><img src="./assets/illustrations/journey-${id}.webp" alt="" width="144" height="144" loading="lazy">${label}</a></li>`).join('')}</ol>
+          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><img src="./assets/illustrations/research-icon-${id}.webp" alt="" width="144" height="144" loading="lazy">${label}</a></li>`).join('')}</ol>
           <div class="journey-rail" aria-hidden="true"></div>
         </nav>
         <div class="journey-window">
-          <div class="journey-track" data-journey-track>
-            ${chapters.map(({id,title,copy,link,image,width,height}) => `<article class="journey-chapter journey-${id}" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
+          <div class="journey-thread" aria-hidden="true"></div>
+          <div class="journey-track">
+            ${chapters.map(({id,title,copy,link,image,width,height,film}) => `<article class="journey-chapter journey-${id}" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
               <div class="journey-caption">
                 <h3 id="chapter-title-${id}">${title}</h3>
                 <p>${copy}</p>
                 <a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>
               </div>
-              <div class="journey-figure"><img src="./assets/${image}" alt="" width="${width}" height="${height}" loading="lazy"></div>
+              <div class="journey-media" aria-hidden="true">
+                <div class="journey-figure"${film ? ' data-motion="plots" data-study-film' : ''}>
+                  <img src="./assets/illustrations/${image}" alt="" width="${width}" height="${height}" loading="lazy">
+                  ${film ? '<video muted playsinline loop preload="none" data-source="./assets/field/research-plots.mp4" data-small-source="./assets/field/research-plots-small.mp4"></video>' : ''}
+                </div>
+              </div>
             </article>`).join('')}
           </div>
         </div>

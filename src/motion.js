@@ -5,37 +5,47 @@ if (journey) {
   const stage = journey.querySelector('[data-journey-stage]');
   const chapters = [...journey.querySelectorAll('[data-journey-chapter]')];
   const links = journey.querySelectorAll('[data-journey-link]');
+  const desktopJourney = matchMedia('(min-width: 1050px) and (min-height: 660px)');
   const maxStep = chapters.length - 1;
   let frameRequest;
   let active = -1;
   let pinned = false;
   let pinnedTop = 0;
+  let position;
+  let lastFrame;
 
   function travel() {
     return runway.offsetHeight - stage.offsetHeight;
   }
 
-  function renderProgress() {
+  function renderProgress(now) {
     frameRequest = undefined;
     if (!pinned) return;
 
     const offset = pinnedTop - runway.getBoundingClientRect().top;
-    const step = Math.max(0, Math.min(maxStep, offset / travel() * maxStep));
-    const whole = Math.floor(step);
-    // Keep each chapter fully visible before using the middle of the scroll span for the transition.
-    const t = Math.max(0, Math.min(1, ((step - whole) - .24) / .52));
-    const position = whole + t * t * (3 - 2 * t);
+    const target = Math.max(0, Math.min(maxStep, offset / Math.max(1, travel()) * maxStep));
+    const elapsed = Math.min(40, now - (lastFrame ?? now - 16));
+    lastFrame = now;
+    position ??= target;
+    position += (target - position) * (1 - Math.exp(-elapsed / 130));
+    if (Math.abs(target - position) < .002) position = target;
     stage.style.setProperty('--journey-offset', `${-position * 100}%`);
     stage.style.setProperty('--journey-position', `${position * 100}%`);
 
-    const index = Math.round(position);
-    if (index === active) return;
-    active = index;
-    chapters.forEach((chapter, i) => { chapter.inert = i !== index; });
-    links.forEach((link, i) => {
-      if (i === index) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    });
+    const index = Math.abs(position - active) > .57 ? Math.round(position) : active;
+    if (index !== active) {
+      active = index;
+      chapters.forEach((chapter, i) => {
+        chapter.classList.toggle('is-current', i === index);
+        chapter.querySelector('.journey-caption').inert = i !== index;
+      });
+      links.forEach((link, i) => {
+        if (i === index) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    if (position !== target) scheduleProgress();
+    else lastFrame = undefined;
   }
 
   function scheduleProgress() {
@@ -43,21 +53,28 @@ if (journey) {
   }
 
   function setLayout() {
-    pinned = !reducedMotion.matches;
+    pinned = desktopJourney.matches && !reducedMotion.matches;
     journey.classList.toggle('journey-pinned', pinned);
     pinnedTop = parseFloat(getComputedStyle(stage).top) || 0;
-    pinned = pinned && stage.offsetHeight + pinnedTop + 16 <= innerHeight;
-    journey.classList.toggle('journey-pinned', pinned);
     if (pinned) {
       scheduleProgress();
     } else {
       active = -1;
-      chapters.forEach((chapter) => { chapter.inert = false; });
+      position = undefined;
+      lastFrame = undefined;
+      chapters.forEach((chapter) => {
+        chapter.classList.remove('is-current');
+        chapter.querySelector('.journey-caption').inert = false;
+      });
       links.forEach((link) => link.removeAttribute('aria-current'));
     }
   }
 
   function goToChapter(index, behavior) {
+    if (index === 0) {
+      journey.scrollIntoView({ behavior, block: 'start' });
+      return;
+    }
     const runwayTop = runway.getBoundingClientRect().top + scrollY;
     scrollTo({ top: runwayTop - pinnedTop + travel() * index / maxStep, behavior });
   }
