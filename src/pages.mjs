@@ -1,10 +1,21 @@
-import { landing, labArtwork } from './landing.mjs';
+import { landing } from './landing.mjs';
 import { icon } from './icons.mjs';
 import { enquiryControl, studyDisclosure } from './sl-controls.mjs';
 
 const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-helix.webp" width="75" height="160" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
 
 const button = (url, label, variant = 'solid', symbol = 'arrowRight') => `<a class="button ${variant}" href="${url}">${label}${icon(symbol)}</a>`;
+const editorialImages = {
+  research: 'research-bench.webp',
+  tour: 'guide-seeds.webp',
+  company: 'company-dutch-glass.webp',
+  partnership: 'contact-lab.webp',
+};
+
+function illustration({ image, alt, width, height, high = false }) {
+  return `<img src="../assets/illustrations/${image}" alt="${alt}" width="${width}" height="${height}" ${high ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+}
+
 function shell({ title, description, root = './', active, body, home = false }) {
   const pageLink = (page, text) => `<a href="${root}${page}/"${active === page ? ' aria-current="page"' : ''}>${text}</a>`;
   const index = home ? '' : root;
@@ -33,7 +44,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lumibion.com/assets/${home ? 'field/wheat-seasons.webp' : 'illustrations/company-greenhouse.webp'}">
+  <meta property="og:image" content="https://lumibion.com/assets/${home ? 'field/wheat-seasons.webp' : `illustrations/${editorialImages[active]}`}">
   <title>${title}</title>
   <link rel="icon" href="${root}assets/lumibion-helix-favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="${root}assets/lumibion-helix-favicon.ico" sizes="any">
@@ -45,6 +56,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <link rel="stylesheet" href="${root}assets/site.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/icons.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/landing.css?v=__ASSET_VERSION__">
+  ${['research', 'tour', 'company'].includes(active) ? `<link rel="stylesheet" href="${root}assets/editorial.css?v=__ASSET_VERSION__">` : ''}
   <script type="module" src="${root}assets/site.js?v=__ASSET_VERSION__"></script>
 </head>
 <body class="${home ? 'home' : ''} ${active || ''}">
@@ -100,14 +112,16 @@ const researchPanels = [
 ];
 
 function studyPlan() {
-  return `<div class="study-grid">
-    ${researchPanels.map(([symbol, topic, title, copy]) => `<article class="study-card"${symbol === 'compare' ? ' id="controlled-study"' : ''}>
-      <p class="study-topic">${icon(symbol)}${topic}</p>
-      <h3>${title}</h3>
-      <p>${copy}</p>
-      ${symbol === 'compare' ? `<div class="study-groups">${studyDisclosure('<dl><div><dt>Control group</dt><dd>Plants without the study material.</dd></div><div><dt>Experimental group</dt><dd>Plants with the study material.</dd></div></dl>')}</div>` : ''}
-    </article>`).join('')}
-  </div>`;
+  return `<ol class="protocol">
+    ${researchPanels.map(([symbol, topic, title, copy]) => `<li class="protocol-step"${symbol === 'compare' ? ' id="controlled-study"' : ''}>
+      <span class="protocol-icon">${icon(symbol)}</span>
+      <div><p class="protocol-topic">${topic}</p>
+        <h3>${title}</h3>
+        <p>${copy}</p>
+        ${symbol === 'compare' ? `<div class="study-groups">${studyDisclosure('<dl><div><dt>Control group</dt><dd>Plants without the study material.</dd></div><div><dt>Experimental group</dt><dd>Plants with the study material.</dd></div></dl>')}</div>` : ''}
+      </div>
+    </li>`).join('')}
+  </ol>`;
 }
 
 export const research = shell({
@@ -117,35 +131,51 @@ export const research = shell({
   active: 'research',
   body: `
     <div class="wrap">
-      <section class="research-header editorial-header section">
-        <div>
-          <h1><i>Nostoc commune</i> and crop nutrition</h1>
-          <p>Can this soil cyanobacterium change how cereal crops take up nutrients? The study is in development.</p>
-          ${button('#programme', 'Read the study plan', 'link', 'arrowDown')}
+      <section class="research-lead" aria-labelledby="research-heading">
+        <div class="editorial-intro">
+          <h1 id="research-heading"><i>Nostoc commune</i><br>and crop nutrition</h1>
+          <div>
+            <p>Can this soil cyanobacterium change how cereal crops take up nutrients? The study is in development.</p>
+            ${button('#programme', 'Read the study plan', 'link', 'arrowDown')}
+          </div>
         </div>
-        ${labArtwork('../', 'high')}
+        <figure class="editorial-frame research-lead-image" data-editorial-motion>${illustration({ image: editorialImages.research, alt: 'Illustration of a microscope and plant material on a laboratory bench', width: 1440, height: 810, high: true })}</figure>
       </section>
-      <section class="programme" id="programme" aria-labelledby="programme-title">
-        <h2 id="programme-title">Study plan</h2>
+      <section class="candidate programme" aria-labelledby="candidate-title">
+        <figure>
+          <div class="editorial-frame candidate-frame" data-editorial-motion>${illustration({ image: 'research-nostoc.webp', alt: 'Illustration of winding chains of rounded Nostoc commune cells', width: 1280, height: 720 })}</div>
+          <figcaption>Scientific illustration of <i>Nostoc commune</i></figcaption>
+        </figure>
+        <div>
+          <h2 id="candidate-title">The first candidate</h2>
+          <p><i>Nostoc commune</i> is a soil-dwelling cyanobacterium. Its rounded cells form winding chains surrounded by a gelatinous sheath.</p>
+          <a class="text-link" href="https://doi.org/10.3390/microorganisms9030487">See published microscopy ${icon('arrowRight')}</a>
+        </div>
+      </section>
+      <section class="programme protocol-layout" id="programme" aria-labelledby="programme-title">
+        <div>
+          <h2 id="programme-title">Study plan</h2>
+          <p>Start with a controlled comparison, then use the results to decide whether to run a field pilot.</p>
+        </div>
         ${studyPlan()}
       </section>
-      <section class="literature programme" id="preliminary-trials" aria-labelledby="preliminary-title">
-        <div><h2 id="preliminary-title">Preliminary trials</h2></div>
+      <section class="trial-feature programme" id="preliminary-trials" aria-labelledby="preliminary-title">
+        <figure class="editorial-frame trial-photo" data-editorial-motion>${illustration({ image: 'research-trial-leaves.webp', alt: 'An illustrative botanical arrangement of crop leaves', width: 1120, height: 840 })}</figure>
         <div>
+          <h2 id="preliminary-title">Preliminary trials</h2>
           <p>Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium. In our preliminary trials, wheat, rye, and oats showed the strongest response to our product. We also saw promising responses in amaranth, sunflowers, and other crops.</p>
+          <p>Next, we want to see whether those responses hold up in an independent study.</p>
         </div>
       </section>
-      <section class="literature programme" aria-labelledby="literature-title">
+      <section class="sources programme" aria-labelledby="literature-title">
         <div>
           <h2 id="literature-title">Published studies</h2>
-        </div>
-        <div>
           <p>Researchers have tested specific cyanobacterial strains on maize and wheat seedlings. LUMIBION’s candidate needs its own evaluation.</p>
-          <ul>
-            <li><a class="text-link" href="https://doi.org/10.1016/j.algal.2025.104131">Maize seedling and hydroponic research <span>· Algal Research, 2025</span></a></li>
-            <li><a class="text-link" href="https://doi.org/10.3389/fpls.2025.1659217">Wheat seedling research <span>· Frontiers in Plant Science, 2025</span></a></li>
-          </ul>
         </div>
+        <ul>
+          <li><a href="https://doi.org/10.1016/j.algal.2025.104131"><span><strong>Maize seedling and hydroponic research</strong><small>Algal Research, 2025</small></span>${icon('arrowRight')}</a></li>
+          <li><a href="https://doi.org/10.3389/fpls.2025.1659217"><span><strong>Wheat seedling research</strong><small>Frontiers in Plant Science, 2025</small></span>${icon('arrowRight')}</a></li>
+        </ul>
       </section>
       <section class="research-band research-partner" aria-labelledby="research-partner-title">
         <h2 id="research-partner-title">Help design the study</h2>
@@ -155,15 +185,17 @@ export const research = shell({
 });
 
 const chapters = [
-  ['soil', 'sprout', 'Crop', 'Choose a crop', 'Wheat and barley are candidates. The choice depends on the site and planting season.'],
-  ['research-in-focus', 'measure', 'Measurements', 'Agree on what to measure', 'Start with nutrient uptake and early growth. Use the controlled study to decide which measurements belong in the field.'],
-  ['pilot', 'location', 'Site', 'Find a site for the trial', 'We’re exploring the Netherlands for a pilot. Growers can help assess how a trial would fit their plots and field calendar.'],
-];
-
-const tourImages = [
-  '<figure class="guide-field"><img src="../assets/illustrations/diverse-plots.webp" alt="Illustrative view of trial plots with sunflowers and amaranth" width="1200" height="800" loading="lazy"></figure>',
-  labArtwork('../'),
-  '<figure class="guide-field"><img src="../assets/illustrations/company-greenhouse.webp" alt="Illustrative view of crop rows in a greenhouse" width="1400" height="933" loading="lazy"></figure>',
+  { id: 'soil', symbol: 'sprout', name: 'Crop', title: 'Choose a crop',
+    text: 'Wheat and barley are candidates. The choice depends on the site and planting season.',
+    image: editorialImages.tour, alt: 'Illustrative close-up of sunflower, amaranth and barley seeds', high: true },
+  { id: 'research-in-focus', symbol: 'measure', name: 'Measurements', title: 'Agree on what to measure',
+    text: 'Start with nutrient uptake and early growth. Use the controlled study to decide which measurements belong in the field.',
+    image: 'guide-measurement.webp', alt: 'Illustration of seedling height being measured with a steel ruler',
+    action: ['../research/#controlled-study', 'Read the controlled study', 'link', 'arrowRight'] },
+  { id: 'pilot', symbol: 'location', name: 'Site', title: 'Find a site for the trial',
+    text: 'We’re exploring the Netherlands for a pilot. Growers can help assess how a trial would fit their plots and field calendar.',
+    image: 'guide-trial-site.webp', alt: 'Illustrative view of a Dutch crop field beside a drainage canal',
+    action: ['../partnership/?topic=1', 'Discuss a pilot', 'solid', 'envelope'] },
 ];
 
 export const tour = shell({
@@ -173,22 +205,23 @@ export const tour = shell({
   active: 'tour',
   body: `
     <div class="wrap">
-      <section class="tour-header section">
-        <h1>Field guide</h1>
-        <p>Decisions to make with growers before a pilot.</p>
-      </section>
-      <div class="story">
-        <nav class="story-nav" aria-label="Field guide chapters">
-          ${chapters.map(([id, symbol, name]) => `<a href="#${id}">${icon(symbol)}${name}</a>`).join('')}
-        </nav>
-        ${chapters.map(([id,,,title,text], i) => `<section class="story-chapter" id="${id}" aria-labelledby="${id}-title">
-          <div class="story-copy">
-            <h2 id="${id}-title">${title}</h2>
-            <p>${text}</p>
-            ${i === 2 ? button('../partnership/?topic=1','Discuss a pilot', 'solid', 'envelope') : ''}
-          </div>
-          ${tourImages[i]}
-        </section>`).join('')}
+      <div class="guide-layout">
+        <div class="guide-sidebar">
+          <h1>Field guide</h1>
+          <p>Decisions to make with growers before a pilot.</p>
+          <nav class="guide-index" aria-label="Field guide chapters" data-guide-index>
+            ${chapters.map(({id, symbol, name}) => `<a href="#${id}">${icon(symbol)}${name}${icon('arrowRight')}</a>`).join('')}
+          </nav>
+        </div>
+        <div class="guide-chapters">
+          ${chapters.map(({id, title, text, image, alt, high, action}) => `<section class="guide-chapter" id="${id}" aria-labelledby="${id}-title">
+            <figure class="editorial-frame" data-editorial-motion>${illustration({ image, alt, high, width: 1280, height: 850 })}</figure>
+            <div class="guide-copy">
+              <h2 id="${id}-title">${title}</h2>
+              <div><p>${text}</p>${action ? button(...action) : ''}</div>
+            </div>
+          </section>`).join('')}
+        </div>
       </div>
     </div>`
 });
@@ -258,21 +291,25 @@ export const company = shell({
   active: 'company',
   body: `
     <div class="wrap">
-      <section class="research-header editorial-header company-header section" aria-labelledby="company-title">
-        <div>
+      <section class="company-feature" aria-labelledby="company-title">
+        <figure class="editorial-frame company-hero-image" data-editorial-motion>${illustration({ image: editorialImages.company, alt: 'Illustrative aerial view of Dutch glasshouses along a canal', width: 1440, height: 810, high: true })}</figure>
+        <div class="company-intro">
           <h1 id="company-title">About LUMIBION</h1>
-          <p>We’re establishing LUMIBION Art Biotechnologies in the Netherlands to develop and test biological products for agriculture. We plan to start with partner labs and growers in the Netherlands before exploring other EU markets.</p>
+          <p>We’re establishing LUMIBION Art Biotechnologies in the Netherlands to develop and test biological products for agriculture.</p>
+          <p>We plan to start with Dutch research labs and growers before exploring other EU markets.</p>
           ${button('#company-team', 'Meet the founders', 'link', 'arrowDown')}
         </div>
-        <figure><img src="../assets/illustrations/company-greenhouse.webp" alt="Illustrative view of crop rows in a research greenhouse" width="1400" height="933" fetchpriority="high"></figure>
       </section>
-      <section class="programme" aria-labelledby="company-work-title">
-        <h2 id="company-work-title">What we work on</h2>
-        <div class="study-grid company-tracks">
-          ${companyTracks.map(([symbol, title, copy]) => `<article class="study-card"><span class="partner-icon">${icon(symbol)}</span><h3>${title}</h3><p>${copy}</p></article>`).join('')}
+      <section class="programme company-work" aria-labelledby="company-work-title">
+        <figure class="company-work-image editorial-frame" data-editorial-motion>${illustration({ image: 'company-water-glass.webp', alt: 'Illustration of water in glass sampling vessels', width: 960, height: 960 })}</figure>
+        <div>
+          <h2 id="company-work-title">What we work on</h2>
+          <ul class="company-work-list">
+            ${companyTracks.map(([symbol, title, copy]) => `<li><span class="protocol-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}
+          </ul>
         </div>
       </section>
-      <section class="programme" id="company-team" aria-labelledby="company-team-title">
+      <section class="programme company-directory" id="company-team" aria-labelledby="company-team-title">
         <h2 id="company-team-title">Founding team</h2>
         <ul class="company-team">
           ${foundingTeam.map(([name, role, focus]) => `<li><h3>${name}</h3><p class="company-role">${role}</p><p>${focus}</p></li>`).join('')}

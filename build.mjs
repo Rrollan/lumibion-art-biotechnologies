@@ -12,7 +12,7 @@ const asset = (name) => new URL('assets/' + name, out);
 const publicFile = (name) => new URL('./public/' + name, import.meta.url);
 const dependency = (name) => new URL('./node_modules/' + name, import.meta.url);
 const typography = new Typograf({ locale: ['en-US'] });
-const versionedSources = ['build.mjs', 'package-lock.json', 'src/icons.mjs', 'src/site.css', 'src/landing.css', 'src/site.js', 'src/motion.js'];
+const versionedSources = ['build.mjs', 'package-lock.json', 'src/icons.mjs', 'src/site.css', 'src/landing.css', 'src/editorial.css', 'src/site.js', 'src/motion.js'];
 const versionHash = createHash('sha256');
 for (const contents of await Promise.all(versionedSources.map((name) => readFile(new URL(name, import.meta.url))))) {
   versionHash.update(contents);
@@ -36,6 +36,8 @@ const illustrationFiles = [
   'wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp',
   'research-icon-lab.webp', 'research-icon-trial.webp', 'research-icon-field.webp', 'research-lab.webp', 'research-study.webp',
   'research-plots.webp', 'research-cta.webp', 'research-sunflower.webp', 'diverse-plots.webp', 'company-greenhouse.webp', 'contact-lab.webp', 'investor-trial-plots.webp',
+  'research-bench.webp', 'research-trial-leaves.webp', 'research-nostoc.webp', 'guide-seeds.webp', 'guide-measurement.webp',
+  'guide-trial-site.webp', 'company-dutch-glass.webp', 'company-water-glass.webp', 'investor-soil-samples.webp',
 ];
 const fieldFiles = [
   'open-field-tractor-hd.webp', 'open-field-sunset-hd.webp', 'open-field-sunset-hd.mp4', 'open-field-sunset-hd-small.mp4',
@@ -69,6 +71,7 @@ await Promise.all([
   copyFile(dependency(fontRoot + 'italic.woff2'), asset('instrument-sans-italic.woff2')),
   copyFile(displayFont, asset('barlow-condensed.woff2')),
   copyFile(new URL('./src/landing.css', import.meta.url), asset('landing.css')),
+  copyFile(new URL('./src/editorial.css', import.meta.url), asset('editorial.css')),
   copyFile(dependency('@fontsource-variable/instrument-sans/LICENSE'), asset('instrument-sans-OFL.txt')),
   copyFile(dependency('@fontsource/barlow-condensed/LICENSE'), asset('barlow-condensed-OFL.txt')),
   copyFile(new URL('./src/site.css', import.meta.url), asset('site.css')),

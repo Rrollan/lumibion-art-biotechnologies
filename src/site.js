@@ -9,6 +9,35 @@ menu?.addEventListener('keydown', (event) => {
 
 if (document.querySelector('.intro-grid')) import(`./motion.js${new URL(import.meta.url).search}`);
 
+const guideIndex = document.querySelector('[data-guide-index]');
+if (guideIndex) {
+  const links = [...guideIndex.querySelectorAll('a')];
+  const chapters = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let frame;
+  let previous;
+
+  function updateGuide() {
+    frame = undefined;
+    const readingLine = innerHeight * .35;
+    let current = 0;
+    for (const [i, chapter] of chapters.entries()) {
+      if (chapter.getBoundingClientRect().top <= readingLine) current = i;
+    }
+    if (current === previous) return;
+    links[previous]?.removeAttribute('aria-current');
+    links[current].setAttribute('aria-current', 'location');
+    previous = current;
+  }
+
+  function queueGuideUpdate() {
+    frame ??= requestAnimationFrame(updateGuide);
+  }
+
+  addEventListener('scroll', queueGuideUpdate, { passive: true });
+  addEventListener('resize', queueGuideUpdate);
+  queueGuideUpdate();
+}
+
 const disclosure = document.querySelector('[data-sl-disclosure]');
 if (disclosure) {
   import('./sl-ui/disclosure/buttons.js').then(() => {

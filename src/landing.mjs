@@ -25,10 +25,6 @@ const partners = [
   ['sprout', 'Growers', 'Plan a trial that fits your farm.'],
 ];
 
-export function labArtwork(root = './', priority) {
-  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/contact-lab.webp" alt="Illustrative view of glass sample vessels on a laboratory bench" width="1200" height="800" ${priority === 'high' ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`;
-}
-
 function partnerLinks() {
   return `<div class="partner-grid">
     ${partners.map(([symbol, title, copy], i) => `<a class="partner-link" href="./partnership/?topic=${i}"><span class="partner-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${copy}</p></div>${icon('arrowRight')}</a>`).join('')}
@@ -109,8 +105,8 @@ export function landing() {
               <a class="inline-link" href="./company/#company-plan">See the development plan ${icon('arrowRight')}</a>
             </div>
           </div>
-          <figure class="investor-image" aria-hidden="true">
-            <img src="./assets/illustrations/investor-trial-plots.webp" alt="" width="1360" height="850" loading="lazy" decoding="async">
+          <figure class="investor-image" aria-hidden="true" data-editorial-motion>
+            <img src="./assets/illustrations/investor-soil-samples.webp" alt="" width="960" height="960" loading="lazy" decoding="async">
           </figure>
         </article>
         <div class="opportunity-inner">
