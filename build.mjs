@@ -31,7 +31,7 @@ const typeCss = ['normal', 'italic'].map((style) => {
 const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-condensed.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}';
 
 const images = ['lumibion-emblem.webp', 'lumibion-gold-favicon.png', 'lumibion-gold-favicon.ico'];
-const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'grain-turn.mp4', 'grain-still.webp', 'field-motion.mp4', 'field-motion.webp', 'lab-bench.webp', 'lab-focus.mp4'];
+const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp'];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
 
 await mkdir(asset('botanical/'), { recursive: true });

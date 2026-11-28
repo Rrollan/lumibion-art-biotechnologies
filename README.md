@@ -12,7 +12,7 @@ npm run dev
 
 The static build is written to `dist/`. The contact form uses the production contact service. To test sending locally, use `deploy/enquiries.py` with a disposable `STATE_DIRECTORY` and set `LUMIBION_ORIGIN` to the test site's origin. Forward `/api/enquiries` to port `8374` in the local test web server.
 
-The editorial illustrations in `public/assets/illustrations` were created with ImageGen. The silent wheat-kernel, field and laboratory animations use Seedance 2.5 exports from Higgsfield. The kernel and lab views animate when selected. The field plays while visible, with a pause control and a still for visitors who prefer reduced motion.
+The images in `public/assets/illustrations` were created with ImageGen. The hero illustration sways in CSS, the field view responds to scroll on supported browsers, and the research controls switch between the laboratory, crop and field views. The site respects reduced-motion preferences.
 
 ## Production
 

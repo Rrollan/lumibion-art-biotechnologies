@@ -35,14 +35,8 @@
 .lens-panel:focus-visible { outline-offset: 4px }
 .lens-media,.grain-artwork,.field-artwork { min-width: 0; min-height: 100%; position: relative; overflow: hidden; margin: 0 }
 .grain-artwork { min-height: 310px; background: #f5edd8 }
-.grain-artwork img,.grain-artwork video,.field-artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.grain-artwork img { transition: transform .28s ease }
-.grain-artwork.is-revealed img { transform: scale(1.075) rotate(-5deg) }
-.grain-artwork video { opacity: 0; transition: opacity .18s ease; pointer-events: none }
-.grain-artwork.has-angle video { opacity: 1 }
-.grain-angle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; position: absolute; z-index: 1; left: 13px; bottom: 13px; background: #f7eed9; color: var(--ink); border: 1px solid #776c4b; border-radius: 3px; font-size: .83rem; font-weight: 670 }
-.grain-angle:hover { background: var(--pollen) }
-.grain-angle svg { width: 14px; height: 14px }
+.grain-artwork img,.field-artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.grain-artwork img { object-fit: contain; padding: clamp(12px,3vw,36px) }
 .lens-copy { align-self: center; padding: clamp(20px,4.2vw,64px); background: #eeead5 }
 .lens-copy h3 { font: 800 clamp(2.45rem,4.4vw,4.9rem)/.87 var(--display); text-transform: uppercase; letter-spacing: -.021em; margin-bottom: 15px }
 .lens-copy p { max-width: 42ch; color: var(--muted); font-size: clamp(1rem,1.45vw,1.16rem) }
@@ -83,7 +77,6 @@
     @keyframes field-passage { from { transform: scale(1.1) translateY(-2.5%) } to { transform: scale(1.1) translateY(2.5%) } }
   }
 }
-@media (prefers-reduced-motion: reduce) { .grain-artwork video,.grain-artwork img { transition: none } }
 @media (max-width: 760px) {
   .intro-grid,.research-heading,.plan-heading,.opportunity-inner,.lens-panel { grid-template-columns: minmax(0,1fr) }
   .intro-copy { padding-block: 34px 12px }
@@ -111,26 +104,17 @@
   .hero-art picture { translate: var(--aim-x,0) var(--aim-y,0); transition: translate .38s cubic-bezier(.19,.61,.26,1) }
   .hero-sun { translate: calc(var(--aim-x,0px) * -.45) calc(var(--aim-y,0px) * -.38); transition: translate .44s ease-out }
 }
-.sway-control,.field-control { position: absolute; z-index: 2; right: 10px; bottom: 10px; min-height: 44px; padding: 5px 11px; border: 1px solid #8e906e; border-radius: 3px; background: #f5eed9; color: var(--ink); font-size: .8rem; font-weight: 660 }
-.sway-control:hover,.field-control:hover { background: #ebecb1 }
-.field-panorama video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; opacity: 0; transition: opacity .25s ease; pointer-events: none }
-.field-panorama.has-field-motion video { opacity: 1 }
-.field-panorama.has-field-motion img { animation: none }
-.field-control { right: clamp(12px,5vw,80px) }
+.sway-control { position: absolute; z-index: 2; right: 10px; bottom: 10px; min-height: 44px; padding: 5px 11px; border: 1px solid #8e906e; border-radius: 3px; background: #f5eed9; color: var(--ink); font-size: .8rem; font-weight: 660 }
+.sway-control:hover { background: #ebecb1 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-art img { animation: arrive .75s cubic-bezier(.15,.65,.36,1) both, wheat-sway 6.6s .75s ease-in-out infinite; transform-origin: 20% 90% }
   .hero-art.is-sway-paused img { animation-play-state: paused }
   @keyframes wheat-sway { 0%,100% { transform: rotate(-.5deg) } 50% { transform: rotate(2deg) } }
 }
-@media (prefers-reduced-motion: reduce) { .field-panorama video { transition: none } }
 .lab-artwork { margin: 0; width: 100%; min-height: 100%; position: relative; isolation: isolate; overflow: hidden; background: #e9e7dc }
-.lab-artwork img,.lab-artwork video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48% }
-.lab-artwork video { opacity: 0; clip-path: circle(5% at 58% 55%); pointer-events: none; transition: clip-path .52s cubic-bezier(.3,.68,.29,1),opacity .28s ease }
-.lab-artwork.is-revealed.has-angle video { opacity: 1; clip-path: circle(85% at 58% 55%) }
-.lab-artwork.is-revealed:not(.has-angle) img { transform: scale(1.035) }
+.lab-artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48% }
 .study-chapter { display: grid; grid-template-columns: minmax(0,.69fr) minmax(0,1fr); gap: clamp(18px,5vw,72px); align-items: center; padding-bottom: clamp(46px,7vw,95px) }
 .study-chapter-copy h2 { font: 800 clamp(2.9rem,6vw,5.7rem)/.84 var(--display); text-transform: uppercase; letter-spacing: -.027em; margin-bottom: 14px }
 .study-chapter-copy p { max-width: 36ch; color: var(--muted); font-size: clamp(1rem,1.45vw,1.19rem) }
 .study-chapter .lab-artwork { aspect-ratio: 1.6; border: 1px solid var(--line); border-radius: 4px }
 @media (max-width: 760px) { .study-chapter { grid-template-columns: minmax(0,1fr) } }
-@media (prefers-reduced-motion: reduce) { .lab-artwork video { transition: none } }

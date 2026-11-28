@@ -19,20 +19,12 @@ const views = [
   { id: 'field', tab: 'The field', title: 'See what holds up in the field', copy: 'Soil and weather vary across sites. A field pilot would show whether any response we see in the lab repeats across plots.' },
 ];
 
-function grainArtwork(root = './') {
-  return `<figure class="grain-artwork" data-inspect data-reveal-at=".62">
-    <img src="${root}assets/illustrations/grain-still.webp" alt="Illustration of a wheat kernel" width="960" height="540" loading="lazy">
-    <video muted playsinline preload="none" data-inspect-src="${root}assets/illustrations/grain-turn.mp4" aria-hidden="true" hidden></video>
-    <button class="grain-angle" type="button" data-inspect-toggle aria-pressed="false" hidden>Inspect the grain ${arrow}</button>
-  </figure>`;
+function grainArtwork() {
+  return `<figure class="grain-artwork"><img src="./assets/illustrations/kernels.webp" alt="Botanical illustration of three wheat kernels" width="1000" height="750" loading="lazy"></figure>`;
 }
 
 export function labArtwork(root = './') {
-  return `<figure class="lab-artwork" data-inspect data-reveal-mode="lens">
-    <img src="${root}assets/illustrations/lab-bench.webp" alt="Illustrative view of a laboratory bench with an optical microscope and a glass Petri dish" width="1080" height="720" loading="lazy">
-    <video muted playsinline preload="none" data-inspect-src="${root}assets/illustrations/lab-focus.mp4" aria-hidden="true" hidden></video>
-    <button class="grain-angle" type="button" data-inspect-toggle aria-pressed="false" hidden>Focus on the sample ${arrow}</button>
-  </figure>`;
+  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/lab-bench.webp" alt="Illustrative view of a laboratory bench with an optical microscope and a glass Petri dish" width="1200" height="800" loading="lazy"></figure>`;
 }
 
 export function partnerLinks(root = './') {
@@ -97,10 +89,8 @@ export function landing() {
         <h2 id="plan-title">From lab<br> to field</h2>
         <p>We’re exploring the Netherlands as a base for working with European researchers and growers.</p>
       </div>
-      <figure class="field-panorama" data-field-motion>
-        <img src="./assets/illustrations/field-motion.webp" alt="Illustrated wheat fields and a tractor on a farm track" width="1280" height="720" loading="lazy">
-        <video data-field-src="./assets/illustrations/field-motion.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
-        <button class="field-control" type="button" data-field-control hidden>Play field motion</button>
+      <figure class="field-panorama">
+        <img src="./assets/illustrations/cereal-field.webp" alt="Illustrated landscape of golden wheat fields" width="1540" height="867" loading="lazy">
       </figure>
       <ol class="milestones wrap">
         ${milestones.map(([title, copy], i) => `<li><span class="milestone-count" aria-hidden="true">0${i + 1}</span><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}

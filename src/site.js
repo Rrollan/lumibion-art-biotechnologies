@@ -20,7 +20,6 @@ if (lens) {
       tab.tabIndex = active ? 0 : -1;
       panel.hidden = !active;
       panel.classList.toggle('is-current', active);
-      if (!active) panel.querySelector('video')?.pause();
     });
   }
 
@@ -52,7 +51,7 @@ if (lens) {
   tabList.hidden = false;
 }
 
-if (document.querySelector('.intro-grid, [data-inspect]')) import(`./motion.js${new URL(import.meta.url).search}`);
+if (document.querySelector('.intro-grid')) import(`./motion.js${new URL(import.meta.url).search}`);
 
 const enquiry = document.querySelector('[data-enquiry]');
 if (enquiry) {
