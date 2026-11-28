@@ -1,14 +1,18 @@
 :root {
-  --paper: #fbf9f2;
-  --ink: #202920;
-  --muted: #4c5549;
-  --accent: #244432;
-  --line: #d2d2c3;
+  --paper: #f4efdb;
+  --ink: #23301b;
+  --muted: #42533b;
+  --accent: #304633;
+  --line: #bcbba2;
   --brass: #745426;
-  --panel: #f2efe4;
+  --panel: #e8e7cf;
   --focus: #6c5027;
-  --side: clamp(19px, 5vw, 76px);
+  --pollen: #dce568;
+  --clay: #98482e;
+  --side: clamp(20px,5.05vw,80px);
   --body: "Instrument Sans", "Instrument Sans fallback", sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --header-height: 73px;
 }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--body); -webkit-font-smoothing: antialiased }
@@ -37,7 +41,6 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .site-nav a:hover, .site-nav [aria-current], .footer a:hover { text-decoration: underline; text-underline-offset: 6px }
 .header-contact { border: 1px solid #bdb9a8; min-height: 44px; padding: 8px 13px; color: var(--accent); border-radius: 7px; font-size: .875rem; font-weight: 650 }
 .header-contact:hover { background: #eee9d9 }
-.nav-icon { width: 20px; height: 22px; object-fit: contain }
 .mobile-nav { display: none }
 .section { padding-block: clamp(52px,7.6vw,105px) }
 .button { display: inline-flex; align-items: center; min-height: 46px; width: fit-content; padding: 9px 16px; border: 1px solid transparent; border-radius: 7px; font-size: .9375rem; font-weight: 660; text-align: center }
@@ -71,14 +74,7 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .story-copy h2 { font-size: clamp(2rem,4vw,3.75rem); text-wrap: balance }
 .story-copy p { margin-top: 15px; color: var(--muted); font-size: clamp(1rem,1.42vw,1.25rem); max-width: 48ch }
 .story-copy .button { margin-top: 20px }
-.root-study, .guide-field { border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
-.root-study { position: relative; display: grid; place-items: center; aspect-ratio: 4/3; background: radial-gradient(ellipse at 48% 52%,#f0e2bf,#e7dec8 62%,#fcfaf1) }
-.root-sample { width: 61%; height: 72%; object-fit: contain; margin-right: 18% }
-.diagram-label { position: absolute; display: flex; align-items: center; gap: 5px; color: #29382c; background: #f9f4e6e6; padding: 3px 6px; font-size: .8125rem; font-weight: 650 }
-.diagram-label span { height: 1px; width: clamp(7px,2vw,30px); background: currentColor }
-.diagram-plant { top: 18%; left: 52% }
-.diagram-soil { top: 36%; left: 54% }
-.diagram-root { top: 62%; left: 52% }
+.guide-field { border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
 .guide-field img { width: 100%; aspect-ratio: 4/3; object-fit: cover }
 .contact-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start }
 .contact-description { margin-block: 18px 20px }
@@ -112,15 +108,6 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
   .brand img { width: 34px; height: 51px }
 }
 
-:root {
-  --paper: #f9f8f0;
-  --ink: #1d3228;
-  --muted: #45574c;
-  --accent: #1e3a2d;
-  --line: #cfd3c2;
-  --panel: #f1f1e7;
-  --side: clamp(20px,5.05vw,80px);
-}
 .site-header { background: var(--paper); border-color: var(--line) }
 .header-inner { min-height: 73px }
 .brand { gap: 8px }
@@ -147,24 +134,23 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
   .literature { grid-template-columns: minmax(0,1fr) }
 }
 
-:root {
-  --paper: #efeddf;
-  --ink: #293429;
-  --muted: #4a5548;
-  --accent: #304633;
-  --line: #bdc0ad;
-  --panel: #e5e6d8;
-  --display: "Instrument Serif", Georgia, serif;
-  --header-height: 73px;
-}
-.site-header { background: #263025; color: #f5eedc; border-color: #495444 }
-.site-header .brand > span { color: #f8eed7 }
-.site-header .brand small { color: #ded7bd }
-.header-contact { background: transparent; color: #f7edd8; border-color: #a9a186 }
-.header-contact:hover { background: #3b4838 }
-.mobile-nav nav { background: #293427; color: #f6eedb; border-color: #6c7865 }
-.mobile-nav nav a { border-color: #6c7865 }
-.intro :focus-visible,.site-header :focus-visible,.plan-section :focus-visible,.root-controls :focus-visible { outline-color: #e3c483 }
-.research-header h1,.tour-header h1,.contact-layout h1,.programme h2,.research-band h2,.story-copy h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.02em; line-height: .93 }
-.footer { background: #d9dccc }
+
+.site-header { background: var(--paper); color: var(--ink); border-color: #bebba1 }
+.site-header .brand > span { color: var(--ink) }
+.site-header .brand small { color: #4e5841 }
+.header-contact { background: transparent; color: var(--ink); border-color: #8d9675 }
+.header-contact:hover { background: #e4e6b7 }
+.mobile-nav nav { background: var(--paper); color: var(--ink); border-color: var(--line) }
+.mobile-nav nav a { border-color: var(--line) }
+.plan-section :focus-visible { outline-color: #f5d99a }
+.research-header h1,.tour-header h1,.contact-layout h1,.programme h2,.research-band h2,.story-copy h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.027em; line-height: .84; text-transform: uppercase }
+.editorial-header { align-items: center }
+.editorial-header h1 { text-wrap: normal; max-width: 10ch }
+.editorial-header figure { position: relative; margin: 0; min-height: clamp(190px,27vw,380px); border-radius: 4px; overflow: hidden; background: var(--pollen); isolation: isolate }
+.editorial-header figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 5% }
+.editorial-header p { margin-top: 19px }
+.contact-layout .contact-illustration { position: relative; margin: 25px 0 0; min-height: clamp(175px,32vw,440px); max-width: 510px; border-radius: 4px; background: var(--clay); isolation: isolate }
+.contact-illustration img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.footer { background: #e2e3cc }
 @media(max-width: 1000px) { :root { --header-height: 66px } }
+.section-label { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }

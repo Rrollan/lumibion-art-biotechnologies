@@ -7,17 +7,6 @@ menu?.addEventListener('keydown', (event) => {
   }
 });
 
-const emblem = document.querySelector('.emblem-stage');
-if (emblem) {
-  const lazyLoadEmblem = new IntersectionObserver(([entry], observer) => {
-    if (entry.isIntersecting) {
-      observer.disconnect();
-      import('./emblem.js').catch(() => {});
-    }
-  }, { rootMargin: '100px' });
-  lazyLoadEmblem.observe(emblem);
-}
-
 const lens = document.querySelector('[data-lens]');
 if (lens) {
   const tabList = lens.querySelector('[data-lens-tabs]');
@@ -63,7 +52,7 @@ if (lens) {
   tabList.hidden = false;
 }
 
-if (document.querySelector('[data-film]')) import(`./motion.js${new URL(import.meta.url).search}`);
+if (document.querySelector('.intro-grid, [data-inspect]')) import(`./motion.js${new URL(import.meta.url).search}`);
 
 const enquiry = document.querySelector('[data-enquiry]');
 if (enquiry) {

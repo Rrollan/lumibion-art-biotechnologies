@@ -1,15 +1,6 @@
-import { landing } from './landing.mjs';
+import { landing, labArtwork } from './landing.mjs';
 
 const brand = (root) => `<a class="brand" href="${root}" aria-label="LUMIBION Art Biotechnologies, home"><img src="${root}assets/lumibion-emblem.webp" width="48" height="60" alt=""><span>LUMIBION <small class="wordmark-caption">ART BIOTECHNOLOGIES</small></span></a>`;
-
-function rootDiagram() {
-  return `<div class="root-study" data-root-study>
-    <img class="root-sample" src="../assets/botanical/soil-section.webp" alt="" width="560" height="560" loading="lazy">
-    <div class="diagram-label diagram-plant"><span></span>Plant</div>
-    <div class="diagram-label diagram-soil"><span></span>Soil surface</div>
-    <div class="diagram-label diagram-root"><span></span>Root zone</div>
-  </div>`;
-}
 
 const button = (url, label, variant = 'solid') => `<a class="button ${variant}" href="${url}">${label}</a>`;
 function shell({ title, description, root = './', active, body, home = false }) {
@@ -32,19 +23,19 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${description}">
-  <meta name="theme-color" content="#263025">
+  <meta name="theme-color" content="#f4efdb">
   <link rel="canonical" href="${canonical}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lumibion.com/assets/cinema/wheat.webp">
+  <meta property="og:image" content="https://lumibion.com/assets/illustrations/cereal-field.webp">
   <title>${title}</title>
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="${root}assets/lumibion-gold-favicon.ico" sizes="any">
   <link rel="preload" href="${root}assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   ${home || active === 'research' ? `<link rel="preload" href="${root}assets/instrument-sans-italic.woff2" as="font" type="font/woff2" crossorigin>` : ''}
-  ${home ? `<link rel="preload" href="${root}assets/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>` : ''}
+  <link rel="preload" href="${root}assets/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/type.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/site.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/landing.css?v=__ASSET_VERSION__">
@@ -115,18 +106,21 @@ export const research = shell({
   active: 'research',
   body: `
     <div class="wrap">
-      <section class="research-header section">
+      <section class="research-header editorial-header section">
         <div>
-          <h1><i>Nostoc commune</i></h1>
-        </div>
-        <div>
-          <p>This cyanobacterium is the focus of our first crop nutrition study.</p>
+          <h1>Can microbes help feed crops?</h1>
+          <p>Our first study focuses on <i>Nostoc commune</i>, a cyanobacterium found in soils.</p>
           ${button('#programme', 'Read the study plan', 'link')}
         </div>
+        <figure><img src="../assets/illustrations/kernels.webp" alt="Botanical illustration of three wheat kernels" width="1000" height="750" fetchpriority="high"></figure>
       </section>
       <section class="programme" id="programme" aria-labelledby="programme-title">
         <h2 id="programme-title">Study plan</h2>
         ${studyPlan()}
+      </section>
+      <section class="study-chapter" aria-labelledby="lab-title">
+        <div class="study-chapter-copy"><h2 id="lab-title">In the lab</h2><p>We would compare plants under the same conditions before asking whether a response can be repeated in a field trial.</p></div>
+        ${labArtwork('../')}
       </section>
       <section class="literature programme" aria-labelledby="literature-title">
         <div>
@@ -149,32 +143,32 @@ export const research = shell({
 });
 
 const chapters = [
-  ['soil', 'Soil & roots', 'What plants take up through their roots', 'Roots absorb water and nutrients from soil. Around the roots, microorganisms can affect which nutrients are available to the plant.'],
+  ['soil', 'Cereals', 'Why start with cereals?', 'Wheat and barley are candidates for our first studies. The trial crop will depend on the site, the season and the study design.'],
   ['research-in-focus', 'Research', 'What we want to learn about <i>Nostoc commune</i>', 'We’re asking whether this cyanobacterium changes nutrient uptake. A lab comparison would tell us what to look for in a field trial.'],
   ['pilot', 'Field trial', 'What to check in the field', 'Researchers and growers would choose a crop and a site, then agree on what to measure. One question is whether a plant response appears consistently across plots.'],
 ];
 
 const tourImages = [
-  rootDiagram(),
+  `<figure class="guide-specimen"><img src="../assets/illustrations/kernels.webp" alt="Botanical illustration of wheat kernels" width="1000" height="750" loading="lazy"><figcaption>Wheat grains</figcaption></figure>`,
   `<figure class="specimen-stage guide-specimen">
     <img class="specimen-main" src="../assets/botanical/microbial.webp" alt="" width="560" height="560" loading="lazy">
     <figcaption>Illustration of a microbial colony</figcaption>
   </figure>`,
   `<figure class="guide-field">
-    <img src="../assets/botanical/field-photo-sm.webp" alt="Rows of crops in an open field" width="750" height="500" loading="lazy">
+    <img src="../assets/illustrations/cereal-field.webp" alt="Drawn landscape of cereal fields" width="1500" height="844" loading="lazy">
   </figure>`,
 ];
 
 export const tour = shell({
   title: 'Field guide | LUMIBION',
-  description: 'A short guide to plant roots and how LUMIBION plans to study soil microbes in the lab and field.',
+  description: 'A short guide to cereal crops and how LUMIBION plans to study soil microbes in the lab and field.',
   root: '../',
   active: 'tour',
   body: `
     <div class="wrap">
       <section class="tour-header section">
-        <h1>Soil and roots</h1>
-        <p>Follow nutrients from the soil into the plant, then see what we plan to test.</p>
+        <h1>Field guide</h1>
+        <p>See why the programme starts with cereals and what a field pilot would measure.</p>
       </section>
       <div class="story">
         <nav class="story-nav" aria-label="Field guide chapters">
@@ -203,6 +197,7 @@ export const partnership = shell({
         <h1>Contact LUMIBION</h1>
         <p class="contact-description">Get in touch about research, field trials or investment.</p>
         <a class="text-link" href="../#investors">Explore partnership opportunities</a>
+        <figure class="contact-illustration"><img src="../assets/illustrations/cereal-field.webp" alt="Illustration of cereal fields at harvest" width="1500" height="844" loading="lazy"></figure>
       </div>
       <form class="enquiry-form" action="../api/enquiries" method="post" data-enquiry>
         <label for="topic">Topic</label>

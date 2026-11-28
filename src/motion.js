@@ -1,112 +1,135 @@
-const preference = matchMedia('(prefers-reduced-motion: reduce)');
-const saveData = navigator.connection?.saveData;
-const intro = document.querySelector('.intro');
-const scene = intro.querySelector('.intro-scene');
-const motionButton = intro.querySelector('[data-scroll-motion]');
-const rootReveal = document.querySelector('[data-root-reveal]');
-const rootControls = document.querySelector('[data-root-controls]');
-const clamp = (value) => Math.max(0, Math.min(1, value));
-const scenes = [];
-let scrollEnabled = !preference.matches && !saveData;
-let rootOverride = null;
-let frame = 0;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(pointer: fine)');
+const hero = document.querySelector('.intro-grid');
 
-function schedule() {
-  if (!frame) frame = requestAnimationFrame(update);
+if (hero) {
+  const artwork = hero.querySelector('.hero-art');
+  const swayButton = hero.querySelector('[data-sway-control]');
+  const reset = () => {
+    artwork.style.removeProperty('--aim-x');
+    artwork.style.removeProperty('--aim-y');
+  };
+  hero.addEventListener('pointermove', (event) => {
+    if (!finePointer.matches || reducedMotion.matches) return;
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    artwork.style.setProperty('--aim-x', `${x * 27}px`);
+    artwork.style.setProperty('--aim-y', `${y * 23}px`);
+  });
+  hero.addEventListener('pointerleave', reset);
+  swayButton.hidden = reducedMotion.matches;
+  swayButton.addEventListener('click', () => {
+    const paused = artwork.classList.toggle('is-sway-paused');
+    swayButton.textContent = paused ? 'Resume sway' : 'Pause sway';
+  });
+  reducedMotion.addEventListener('change', reset);
+  reducedMotion.addEventListener('change', () => { swayButton.hidden = reducedMotion.matches; });
 }
 
-function seek(shot, progress) {
-  shot.target = progress;
-  const video = shot.video;
-  if (!Number.isFinite(video.duration) || video.readyState === 0 || video.seeking) return;
-  const time = Math.min(video.duration - .05, Math.max(.035, progress * video.duration));
-  if (Math.abs(time - video.currentTime) >= .036) video.currentTime = time;
-  else if (video.readyState >= 2) shot.film.classList.add('has-frame');
+const field = document.querySelector('[data-field-motion]');
+if (field) {
+  const video = field.querySelector('video');
+  const button = field.querySelector('[data-field-control]');
+  let enabled = !reducedMotion.matches && !navigator.connection?.saveData;
+  let visible = false;
+
+  function refreshField() {
+    if (!enabled || !visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    if (!video.getAttribute('src')) {
+      video.hidden = false;
+      video.src = video.dataset.fieldSrc;
+    }
+    video.play().catch(() => {});
+  }
+
+  video.addEventListener('playing', () => {
+    field.classList.add('has-field-motion');
+    button.textContent = 'Pause field motion';
+  });
+  video.addEventListener('pause', () => { button.textContent = 'Play field motion'; });
+  video.addEventListener('error', () => {
+    field.classList.remove('has-field-motion');
+    button.hidden = true;
+  });
+  button.addEventListener('click', () => {
+    enabled = video.paused;
+    refreshField();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .15;
+    refreshField();
+  }, {threshold: [.15]}).observe(field);
+  reducedMotion.addEventListener('change', () => {
+    enabled = !reducedMotion.matches && !navigator.connection?.saveData;
+    refreshField();
+  });
+  document.addEventListener('visibilitychange', refreshField);
+  button.hidden = false;
 }
 
-function load(shot) {
-  const video = shot.video;
-  if (video.getAttribute('src')) return;
-  const mobile = video.dataset.filmSmall && matchMedia('(max-width: 640px)').matches;
-  video.preload = 'auto';
-  video.src = mobile ? video.dataset.filmSmall : video.dataset.filmSrc;
-}
+for (const artwork of document.querySelectorAll('[data-inspect]')) {
+  const button = artwork.querySelector('[data-inspect-toggle]');
+  const video = artwork.querySelector('video');
+  let revealed = false;
+  let frame = 0;
+  let target = 0;
+  let visualReady = false;
+  const usesLens = artwork.dataset.revealMode === 'lens';
 
-function update() {
-  frame = 0;
-  if (document.hidden) return;
-  for (const shot of scenes) {
-    if (shot.failed) continue;
-    const box = shot.film.getBoundingClientRect();
-    if (!box.height || box.bottom < -80 || box.top > innerHeight + 80) continue;
-    if (shot.hero && scrollEnabled) {
-      const pinnedTop = parseFloat(getComputedStyle(scene).top) || 0;
-      const travel = Math.max(1, intro.offsetHeight - scene.offsetHeight);
-      const progress = clamp((pinnedTop - intro.getBoundingClientRect().top) / travel);
-      scene.style.setProperty('--scene-progress', progress.toFixed(4));
-      load(shot);
-      seek(shot, progress);
-    } else if (!shot.hero && (scrollEnabled || rootOverride !== null)) {
-      const travel = Math.min(box.height, innerHeight * .49);
-      const progress = rootOverride ?? clamp((innerHeight * .88 - box.top) / Math.max(travel, 1));
-      if (rootOverride === null && document.activeElement !== rootReveal) rootReveal.value = Math.round(progress * 100);
-      load(shot);
-      seek(shot, progress);
+  function seek() {
+    if (!Number.isFinite(video.duration) || video.readyState === 0 || video.seeking) return;
+    const time = Math.min(video.duration - .1, target);
+    if (Math.abs(video.currentTime - time) > .035) video.currentTime = time;
+    else if (video.readyState >= 2) {
+      visualReady = true;
+      artwork.classList.add('has-angle');
     }
   }
-}
 
-function updateMotionButton() {
-  motionButton.textContent = scrollEnabled ? 'Pause motion' : 'Enable motion';
-}
-
-for (const film of document.querySelectorAll('[data-film]')) {
-  const video = film.querySelector('video');
-  const shot = { film, video, hero: film.dataset.film === 'hero', failed: false, target: 0 };
-  scenes.push(shot);
-  for (const event of ['loadedmetadata', 'loadeddata', 'seeked']) {
-    video.addEventListener(event, () => seek(shot, shot.target));
+  function transition() {
+    if (!Number.isFinite(video.duration)) return;
+    cancelAnimationFrame(frame);
+    const startTime = performance.now();
+    const startPosition = video.currentTime;
+    const revealAt = Number(artwork.dataset.revealAt ?? 1);
+    const endPosition = revealed ? Math.min(video.duration - .14, video.duration * revealAt) : .04;
+    const duration = reducedMotion.matches ? 0 : usesLens ? 1500 : 1050;
+    function step(now) {
+      const progress = duration ? Math.min(1, (now - startTime) / duration) : 1;
+      target = startPosition + (endPosition - startPosition) * (1 - (1 - progress) ** 2);
+      seek();
+      if (progress < 1) frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
   }
+
+  video.addEventListener('loadedmetadata', transition);
+  video.addEventListener('loadeddata', seek);
+  video.addEventListener('seeked', seek);
   video.addEventListener('error', () => {
-    shot.failed = true;
-    film.classList.remove('has-frame');
-    if (shot.hero) {
-      intro.classList.remove('has-scrub');
-      motionButton.hidden = true;
+    visualReady = false;
+    artwork.classList.remove('has-angle');
+  });
+  button.addEventListener('click', () => {
+    revealed = !revealed;
+    button.setAttribute('aria-pressed', String(revealed));
+    artwork.classList.toggle('is-revealed', revealed);
+    if (usesLens && !revealed) {
+      cancelAnimationFrame(frame);
+      return;
+    }
+    if (reducedMotion.matches && !visualReady && !usesLens) return;
+    if (!video.getAttribute('src')) {
+      video.hidden = false;
+      video.preload = 'auto';
+      video.src = video.dataset.inspectSrc;
     } else {
-      rootControls.hidden = true;
+      transition();
     }
   });
+  button.hidden = false;
 }
-
-const observer = new IntersectionObserver(schedule, {rootMargin: '80px 0px'});
-scenes.forEach(({film}) => observer.observe(film));
-
-intro.classList.toggle('has-scrub', scrollEnabled);
-updateMotionButton();
-motionButton.hidden = false;
-rootControls.hidden = false;
-
-motionButton.addEventListener('click', () => {
-  scrollEnabled = !scrollEnabled;
-  if (scrollEnabled) intro.classList.add('has-scrub');
-  updateMotionButton();
-  schedule();
-});
-preference.addEventListener('change', () => {
-  scrollEnabled = !preference.matches && !saveData;
-  intro.classList.toggle('has-scrub', scrollEnabled);
-  updateMotionButton();
-  schedule();
-});
-rootReveal.addEventListener('pointerdown', () => {
-  rootOverride = Number(rootReveal.value) / 100;
-});
-rootReveal.addEventListener('input', () => {
-  rootOverride = Number(rootReveal.value) / 100;
-  schedule();
-});
-addEventListener('scroll', schedule, {passive: true});
-addEventListener('resize', schedule, {passive: true});
-document.addEventListener('visibilitychange', schedule);
-schedule();
