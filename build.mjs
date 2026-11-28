@@ -35,13 +35,14 @@ const images = ['lumibion-emblem.webp', 'lumibion-helix.webp', 'lumibion-helix-f
 const illustrationFiles = [
   'wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp',
   'research-icon-lab.webp', 'research-icon-trial.webp', 'research-icon-field.webp', 'research-lab.webp', 'research-study.webp',
-  'research-plots.webp', 'research-cta.webp', 'research-sunflower.webp', 'diverse-plots.webp', 'company-greenhouse.webp', 'contact-lab.webp',
+  'research-plots.webp', 'research-cta.webp', 'research-sunflower.webp', 'diverse-plots.webp', 'company-greenhouse.webp', 'contact-lab.webp', 'investor-trial-plots.webp',
 ];
 const fieldFiles = [
   'open-field-tractor-hd.webp', 'open-field-sunset-hd.webp', 'open-field-sunset-hd.mp4', 'open-field-sunset-hd-small.mp4',
   'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4', 'wheat-seasons.webp', 'wheat-seasons-hd.mp4',
   'wheat-seasons-hd-small.mp4', 'wheat-closeup-hd.mp4', 'wheat-closeup-hd-small.mp4', 'research-plots.mp4',
   'research-plots-small.mp4', 'greenhouse.webp', 'greenhouse.mp4', 'greenhouse-small.mp4',
+  'pilot-greenhouse.webp', 'pilot-greenhouse.mp4', 'pilot-greenhouse-small.mp4',
 ];
 const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership, 'company/': company };
 const iconCss = pictogramNames.map((name) => `.site-pictogram[data-icon="${name}"]{mask-image:url("./icons/${name}.webp")}`).join('\n');

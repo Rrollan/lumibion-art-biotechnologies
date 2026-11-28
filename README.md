@@ -20,6 +20,8 @@ The expanding study-group panel uses SL UI Library `matte-buttons-details-disclo
 
 Nginx serves `/var/www/lumibion/current`, a symlink to a static release. Upload a new build into a fresh directory under `/var/www/lumibion/releases/`, then change the symlink after validating the build. Keep the previous release for rollback. `deploy/nginx.conf` contains the production virtual hosts and `deploy/lumibion-enquiries.service` runs the contact inbox.
 
-The contact service writes private JSON files to its systemd state directory. Read submissions through the server's authorized administrator account in `/var/lib/lumibion-enquiries`. Files expire after 90 days. The service has no public inbox or dependency on email delivery.
+The contact service writes private JSON files to `/var/lib/lumibion-enquiries` and forwards new submissions to the configured Telegram group. The inbox copy expires after 90 days. Telegram manages its own message retention. If Telegram is unavailable, the service keeps the submission and retries in the background.
+
+On the production host, set `LUMIBION_TELEGRAM_CHAT_ID` in the root-owned `/etc/lumibion/telegram.env` and store the bot token in `/etc/lumibion/telegram-token` with mode `0600`. Systemd loads the token as a service credential. Local runs can omit both settings to test storage without notifying the group.
 
 GitHub Actions builds the website for verification and publishes the redirect pages separately. The company-domain release is deployed to the server.

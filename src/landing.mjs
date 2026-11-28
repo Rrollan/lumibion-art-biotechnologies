@@ -21,9 +21,8 @@ const chapters = [
 ];
 
 const partners = [
-  ['microscope', 'Research teams', 'Design an independent study.'],
-  ['sprout', 'Growers', 'Plan a trial that fits a working farm.'],
-  ['investment', 'Investors', 'Discuss funding for independent evaluation.'],
+  ['microscope', 'Research teams', 'Help design the independent study.'],
+  ['sprout', 'Growers', 'Plan a trial that fits your farm.'],
 ];
 
 export function labArtwork(root = './', priority) {
@@ -90,8 +89,8 @@ export function landing() {
 
     <section class="plan-section" id="roadmap" aria-labelledby="plan-title">
       <figure class="field-panorama" data-motion="field" data-field-loop>
-        <img src="./assets/field/greenhouse.webp" alt="Illustrative view inside a greenhouse with rows of young plants" width="1280" height="720" loading="lazy">
-        <video muted playsinline loop preload="none" data-source="./assets/field/greenhouse.mp4" data-small-source="./assets/field/greenhouse-small.mp4" aria-hidden="true"></video>
+        <img src="./assets/field/pilot-greenhouse.webp" alt="Illustrative scene of an agricultural researcher among greenhouse crops" width="1280" height="720" loading="lazy">
+        <video muted playsinline loop preload="none" data-source="./assets/field/pilot-greenhouse.mp4" data-small-source="./assets/field/pilot-greenhouse-small.mp4" aria-hidden="true"></video>
         <div class="field-caption wrap">
           <div><h2 id="plan-title">The field pilot</h2><p>We’re exploring a pilot in the Netherlands and looking for growers to help choose a site.</p></div>
         </div>
@@ -99,12 +98,24 @@ export function landing() {
     </section>
 
     <section class="opportunity" id="investors" aria-labelledby="opportunity-title">
-      <div class="wrap opportunity-inner" id="partner">
-        <div>
-          <h2 id="opportunity-title">Work with us</h2>
-          <a class="inline-link text-link" href="./company/">Meet LUMIBION ${icon('arrowRight')}</a>
+      <div class="wrap">
+        <article class="investor-panel" id="partner">
+          <div class="investor-copy">
+            <p class="investor-label">${icon('investment')}For investors</p>
+            <h2 id="opportunity-title">Fund an independent study.</h2>
+            <p>Help us test how a soil microbe affects crop nutrition. The results would guide a field pilot with growers in the Netherlands.</p>
+            <div class="investor-actions">
+              <a class="button solid" href="./partnership/?topic=2">Discuss investment ${icon('arrowRight')}</a>
+              <a class="inline-link" href="./company/#company-plan">See the development plan ${icon('arrowRight')}</a>
+            </div>
+          </div>
+          <figure class="investor-image" aria-hidden="true">
+            <img src="./assets/illustrations/investor-trial-plots.webp" alt="" width="1360" height="850" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <div class="opportunity-inner">
+          ${partnerLinks()}
         </div>
-        ${partnerLinks()}
       </div>
     </section>
   `;

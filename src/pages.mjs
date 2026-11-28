@@ -69,8 +69,8 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <footer class="footer">
     <div class="wrap footer-inner">
       ${brand(root)}
-      <nav aria-label="Footer navigation">${pageLink('research','Research')}${pageLink('tour','Field guide')}${pageLink('company','Company')}<a href="${root}#partner">Partnerships</a></nav>
-      <p>© LUMIBION Art Biotechnologies</p>
+      <nav aria-label="Footer navigation">${pageLink('research','Research')}${pageLink('tour','Field guide')}${pageLink('company','Company')}${pageLink('partnership','Contact')}</nav>
+      <p>© LUMIBION</p>
     </div>
   </footer>
 </body>
@@ -78,7 +78,11 @@ function shell({ title, description, root = './', active, body, home = false }) 
 }
 
 
-const topics = ['Research', 'Field trial', 'Investment'];
+const topics = [
+  ['Research', 'microscope', 'Tell us what you’d like to study or how you could help evaluate the candidate.'],
+  ['Field trial', 'sprout', 'Tell us about your crops, growing region and interest in a field trial.'],
+  ['Investment', 'investment', 'Tell us what you’d like to know about the study, pilot or investment opportunity.'],
+];
 
 export function makeHome() {
   return shell({
@@ -196,27 +200,30 @@ export const partnership = shell({
   active: 'partnership',
   body: `
     <section class="section wrap contact-layout">
-      <div>
-        <h1>Contact LUMIBION</h1>
-        <p class="contact-description">Research, field trials and investment enquiries.</p>
-        <figure class="contact-illustration"><img src="../assets/illustrations/contact-lab.webp" alt="" width="1200" height="800" loading="lazy"></figure>
+      <div class="contact-intro">
+        <h1>Let’s talk.</h1>
+        <p class="contact-description">Get in touch with LUMIBION about a study, a field trial or funding the next stage.</p>
+        <figure class="contact-illustration"><img src="../assets/illustrations/contact-lab.webp" alt="" width="1200" height="800" fetchpriority="high"></figure>
       </div>
       <form class="enquiry-form" action="../api/enquiries" method="post" data-enquiry>
-        <label for="topic">Topic</label>
-        <select id="topic" name="topic">${topics.map((topic, index) => `<option value="${index}">${topic}</option>`).join('')}</select>
-        <label for="name">Name</label>
-        <input id="name" name="name" autocomplete="name" maxlength="100" required>
-        <label for="organisation">Organisation <span>(optional)</span></label>
-        <input id="organisation" name="organisation" autocomplete="organization" maxlength="140">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
-        <label for="message">What would you like to discuss?</label>
-        <textarea id="message" name="message" rows="5" maxlength="3000" required></textarea>
+        <fieldset class="enquiry-topics">
+          <legend>What brings you here?</legend>
+          <div class="topic-options">
+            ${topics.map(([topic, symbol, hint], index) => `<label class="topic-option"><input type="radio" name="topic" value="${index}" data-topic-hint="${hint}"${index === 0 ? ' checked' : ''}><span>${icon(symbol)}${topic}</span></label>`).join('')}
+          </div>
+        </fieldset>
+        <div class="enquiry-fields">
+          <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+          <label class="enquiry-wide">Organisation <span>(optional)</span><input name="organisation" autocomplete="organization" maxlength="140"></label>
+          <label class="enquiry-wide">Message<textarea name="message" rows="4" maxlength="3000" aria-describedby="topic-hint" required></textarea></label>
+        </div>
+        <p class="enquiry-hint" id="topic-hint">${topics[0][2]}</p>
         <div class="trap-field" hidden inert>
           <label for="fax">Fax number</label>
           <input id="fax" name="fax" autocomplete="off" tabindex="-1">
         </div>
-        <p class="form-note" id="form-note">We use these details to respond to your enquiry and keep submissions for up to 90 days.</p>
+        <p class="form-note" id="form-note">We share your enquiry with our team in Telegram and keep a copy on our server for up to 90 days.</p>
         <button class="button solid" type="submit" aria-describedby="form-note">Send enquiry${icon('send')}</button>
         ${enquiryControl()}
         <p class="form-status" role="status"></p>
@@ -271,7 +278,7 @@ export const company = shell({
           ${foundingTeam.map(([name, role, focus]) => `<li><h3>${name}</h3><p class="company-role">${role}</p><p>${focus}</p></li>`).join('')}
         </ul>
       </section>
-      <section class="programme company-milestones" aria-labelledby="company-milestones-title">
+      <section class="programme company-milestones" id="company-plan" aria-labelledby="company-milestones-title">
         <h2 id="company-milestones-title">Development plan</h2>
         <ol>
           ${companyMilestones.map(([title, copy]) => `<li><h3>${title}</h3><p>${copy}</p></li>`).join('')}

@@ -1,4 +1,4 @@
-"""Private store for the public LUMIBION contact form."""
+"""Private inbox and Telegram delivery for the LUMIBION contact form."""
 
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -6,9 +6,13 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import tempfile
-from time import monotonic, time
+from threading import Event, Thread
+from time import monotonic, sleep, time
+from urllib.error import HTTPError
 from urllib.parse import parse_qs
+from urllib.request import Request, urlopen
 
 MAX_REQUEST = 32768
 RETENTION = 90 * 24 * 60 * 60
@@ -18,6 +22,13 @@ FIELD_NAMES = LIMITS.keys() | {"topic", "fax"}
 EMAIL = re.compile(r"[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+\Z")
 ORIGIN = os.environ.get("LUMIBION_ORIGIN", "https://lumibion.com")
 INBOX = Path(os.environ["STATE_DIRECTORY"])
+CREDENTIALS = os.environ.get("CREDENTIALS_DIRECTORY")
+TOKEN_FILE = Path(CREDENTIALS) / "telegram-token" if CREDENTIALS else None
+BOT_TOKEN = TOKEN_FILE.read_text().strip() if TOKEN_FILE and TOKEN_FILE.is_file() else ""
+CHAT_ID = os.environ.get("LUMIBION_TELEGRAM_CHAT_ID", "")
+if bool(BOT_TOKEN) != bool(CHAT_ID) or CHAT_ID and not re.fullmatch(r"-[0-9]+", CHAT_ID):
+    raise RuntimeError("Telegram requires a bot credential and a group chat ID")
+PENDING = Event()
 
 
 def read_submission(body):
@@ -41,6 +52,15 @@ def save_submission(fields):
     enquiry["topic"] = TOPICS[fields["topic"]]
     received = datetime.now(timezone.utc)
     enquiry["received_at"] = received.isoformat()
+    if BOT_TOKEN:
+        enquiry["telegram_pending"] = True
+    write_submission(enquiry, received=received)
+    if BOT_TOKEN:
+        PENDING.set()
+
+
+def write_submission(enquiry, path=None, received=None):
+    original = path.stat() if path else None
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=INBOX, delete=False) as file:
@@ -48,11 +68,65 @@ def save_submission(fields):
             json.dump(enquiry, file, ensure_ascii=False, indent=2)
             file.write("\n")
             file.flush()
+            if original:
+                os.utime(file.fileno(), ns=(original.st_atime_ns, original.st_mtime_ns))
             os.fsync(file.fileno())
-        temporary_path.replace(INBOX / f"{received:%Y%m%dT%H%M%SZ}-{temporary_path.name}.json")
+        destination = path or INBOX / f"{received:%Y%m%dT%H%M%SZ}-{temporary_path.name}.json"
+        temporary_path.replace(destination)
     finally:
         if temporary_path:
             temporary_path.unlink(missing_ok=True)
+
+
+def notify_telegram(enquiry):
+    lines = [f"LUMIBION · {enquiry['topic']}", f"Name: {enquiry['name']}", f"Email: {enquiry['email']}"]
+    if enquiry["organisation"]:
+        lines.append(f"Organisation: {enquiry['organisation']}")
+    lines.extend(["", enquiry["message"]])
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": "\n".join(lines),
+        "link_preview_options": {"is_disabled": True},
+        "protect_content": True,
+    }
+    request = Request(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                      data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    with urlopen(request, timeout=6) as response:
+        if not json.load(response).get("ok"):
+            raise OSError("Telegram did not accept the enquiry")
+
+
+def deliver_pending():
+    last_error = None
+    retry_delay = 5
+    while True:
+        PENDING.clear()
+        try:
+            for path in sorted(INBOX.glob("*.json")):
+                try:
+                    if path.stat().st_mtime < time() - RETENTION:
+                        continue
+                    enquiry = json.loads(path.read_text(encoding="utf-8"))
+                except FileNotFoundError:
+                    continue
+                except (OSError, ValueError):
+                    print("Could not read an enquiry from the private inbox", file=sys.stderr, flush=True)
+                    continue
+                if enquiry.get("telegram_pending"):
+                    notify_telegram(enquiry)
+                    del enquiry["telegram_pending"]
+                    write_submission(enquiry, path=path)
+        except (OSError, ValueError) as error:
+            failure = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            if failure != last_error:
+                print(f"Telegram delivery deferred ({failure})", file=sys.stderr, flush=True)
+                last_error = failure
+            sleep(retry_delay)
+            retry_delay = min(retry_delay * 2, 300)
+            continue
+        last_error = None
+        retry_delay = 5
+        PENDING.wait(timeout=60)
 
 
 class EnquiryHandler(BaseHTTPRequestHandler):
@@ -98,7 +172,7 @@ class EnquiryHandler(BaseHTTPRequestHandler):
             return self.reply(400, "Check the contact details and message, then try again.")
         except OSError:
             return self.reply(503, "The form is temporarily unavailable. Please try again.")
-        self.reply(200, "Your enquiry was sent. Thank you.")
+        self.reply(200, "Your enquiry was received. Thank you.")
 
 
 class EnquiryServer(HTTPServer):
@@ -118,4 +192,6 @@ class EnquiryServer(HTTPServer):
 
 
 if __name__ == "__main__":
+    if BOT_TOKEN:
+        Thread(target=deliver_pending, name="telegram-delivery", daemon=True).start()
     EnquiryServer(("127.0.0.1", 8374), EnquiryHandler).serve_forever()

@@ -5,6 +5,8 @@ After=network.target
 [Service]
 Type=simple
 ExecStart=/usr/bin/python3 /opt/lumibion/enquiries.py
+EnvironmentFile=/etc/lumibion/telegram.env
+LoadCredential=telegram-token:/etc/lumibion/telegram-token
 DynamicUser=yes
 StateDirectory=lumibion-enquiries
 StateDirectoryMode=0700

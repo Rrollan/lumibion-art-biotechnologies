@@ -27,12 +27,21 @@ if (disclosure) {
 
 const enquiry = document.querySelector('[data-enquiry]');
 if (enquiry) {
-  const topic = enquiry.elements.namedItem('topic');
+  const topics = [...enquiry.querySelectorAll('input[name="topic"]')];
+  const topicHint = enquiry.querySelector('#topic-hint');
   const status = enquiry.querySelector('.form-status');
   const submit = enquiry.querySelector('[type="submit"]');
   const sendWidget = enquiry.querySelector('[data-sl-send]');
   const requestedTopic = new URLSearchParams(location.search).get('topic');
-  if ([...topic.options].some((option) => option.value === requestedTopic)) topic.value = requestedTopic;
+  const requestedOption = topics.find((option) => option.value === requestedTopic);
+  if (requestedOption) requestedOption.checked = true;
+
+  function showTopicHint() {
+    topicHint.textContent = topics.find((option) => option.checked).dataset.topicHint;
+  }
+
+  topics.forEach((option) => option.addEventListener('change', showTopicHint));
+  showTopicHint();
   let sendControl;
 
   async function sendEnquiry({ signal } = {}) {
@@ -70,10 +79,11 @@ if (enquiry) {
       throw new Error('The enquiry was rejected');
     }
 
-    const selection = topic.value;
+    const selection = topics.find((option) => option.checked);
     enquiry.reset();
-    topic.value = selection;
-    status.textContent = 'Your enquiry was sent. Thank you.';
+    selection.checked = true;
+    showTopicHint();
+    status.textContent = 'Your enquiry was received. Thank you.';
   }
 
   enquiry.addEventListener('submit', async (event) => {
