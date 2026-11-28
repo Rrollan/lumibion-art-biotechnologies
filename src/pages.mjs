@@ -14,12 +14,13 @@ function shell({ title, description, root = './', active, body, home = false }) 
     [index + '#roadmap', 'Pilot plan', 'field'],
     [index + '#investors', 'Investors', 'investment'],
     [root + 'tour/', 'Field guide', 'guide', active === 'tour'],
+    [root + 'company/', 'Company', 'company', active === 'company'],
   ];
   const menuLinks = navigation.map(([href, name, symbol, current]) =>
     `<a href="${href}"${current ? ' aria-current="page"' : ''}>${icon(symbol)}${name}</a>`
   ).join('');
   const libraryControl = active === 'research' ? 'disclosure' : active === 'partnership' ? 'send' : '';
-  const contactLink = `<a class="header-contact" href="${root}partnership/">${icon('envelope')}Contact</a>`;
+  const contactLink = (className = '') => `<a${className ? ` class="${className}"` : ''} href="${root}partnership/"${active === 'partnership' ? ' aria-current="page"' : ''}>${icon('envelope')}Contact</a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -32,7 +33,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lumibion.com/assets/field/aerial-wheat.webp">
+  <meta property="og:image" content="https://lumibion.com/assets/${home ? 'field/wheat-seasons.webp' : 'illustrations/company-greenhouse.webp'}">
   <title>${title}</title>
   <link rel="icon" href="${root}assets/lumibion-helix-favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="${root}assets/lumibion-helix-favicon.ico" sizes="any">
@@ -42,6 +43,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <link rel="stylesheet" href="${root}assets/type.css?v=__ASSET_VERSION__">
   ${libraryControl ? `<link rel="stylesheet" href="${root}assets/sl-ui/${libraryControl}/buttons.css?v=__ASSET_VERSION__">` : ''}
   <link rel="stylesheet" href="${root}assets/site.css?v=__ASSET_VERSION__">
+  <link rel="stylesheet" href="${root}assets/icons.css?v=__ASSET_VERSION__">
   <link rel="stylesheet" href="${root}assets/landing.css?v=__ASSET_VERSION__">
   <script type="module" src="${root}assets/site.js?v=__ASSET_VERSION__"></script>
 </head>
@@ -53,12 +55,12 @@ function shell({ title, description, root = './', active, body, home = false }) 
       <nav class="site-nav" aria-label="Main navigation">
         ${menuLinks}
       </nav>
-      ${contactLink}
+      ${contactLink('header-contact')}
       <details class="mobile-nav">
         <summary aria-label="Menu"><span>Menu</span>${icon('menu')}</summary>
         <nav aria-label="Mobile navigation">
           ${menuLinks}
-          <a href="${root}partnership/">${icon('envelope')}Contact</a>
+          ${contactLink()}
         </nav>
       </details>
     </div>
@@ -67,7 +69,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   <footer class="footer">
     <div class="wrap footer-inner">
       ${brand(root)}
-      <nav aria-label="Footer navigation">${pageLink('research','Research')}${pageLink('tour','Field guide')}<a href="${root}#partner">Partnerships</a></nav>
+      <nav aria-label="Footer navigation">${pageLink('research','Research')}${pageLink('tour','Field guide')}${pageLink('company','Company')}<a href="${root}#partner">Partnerships</a></nav>
       <p>© LUMIBION Art Biotechnologies</p>
     </div>
   </footer>
@@ -95,7 +97,7 @@ const researchPanels = [
 
 function studyPlan() {
   return `<div class="study-grid">
-    ${researchPanels.map(([symbol, topic, title, copy]) => `<article class="study-card">
+    ${researchPanels.map(([symbol, topic, title, copy]) => `<article class="study-card"${symbol === 'compare' ? ' id="controlled-study"' : ''}>
       <p class="study-topic">${icon(symbol)}${topic}</p>
       <h3>${title}</h3>
       <p>${copy}</p>
@@ -155,9 +157,9 @@ const chapters = [
 ];
 
 const tourImages = [
-  '<figure class="guide-field"><img src="../assets/illustrations/wheat-seedlings.webp" alt="Illustration of young wheat shoots in a growing tray" width="1200" height="800" loading="lazy"></figure>',
+  '<figure class="guide-field"><img src="../assets/illustrations/diverse-plots.webp" alt="Illustrative view of trial plots with sunflowers and amaranth" width="1200" height="800" loading="lazy"></figure>',
   labArtwork('../'),
-  '<figure class="guide-field"><img src="../assets/field/open-field-tractor-hd.webp" alt="A tractor passing through a wheat field" width="1600" height="900" loading="lazy"></figure>',
+  '<figure class="guide-field"><img src="../assets/illustrations/company-greenhouse.webp" alt="Illustrative view of crop rows in a greenhouse" width="1400" height="933" loading="lazy"></figure>',
 ];
 
 export const tour = shell({
@@ -197,7 +199,7 @@ export const partnership = shell({
       <div>
         <h1>Contact LUMIBION</h1>
         <p class="contact-description">Research, field trials and investment enquiries.</p>
-        <figure class="contact-illustration"><img src="../assets/field/aerial-wheat.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+        <figure class="contact-illustration"><img src="../assets/illustrations/contact-lab.webp" alt="" width="1200" height="800" loading="lazy"></figure>
       </div>
       <form class="enquiry-form" action="../api/enquiries" method="post" data-enquiry>
         <label for="topic">Topic</label>
@@ -220,4 +222,64 @@ export const partnership = shell({
         <p class="form-status" role="status"></p>
       </form>
     </section>`
+});
+
+const companyTracks = [
+  ['microscope', 'Microbial biotechnology', 'Study how microbes interact with plants and soil.'],
+  ['sprout', 'Plant nutrition', 'Develop biological products for crop nutrition and test their effects.'],
+  ['environment', 'Environmental biotechnology', 'Explore longer-term uses in resource recovery and remediation.'],
+];
+
+const foundingTeam = [
+  ['Valerii Artemii', 'CEO', 'Strategy, financing and partnerships'],
+  ['Yurii Yakubovskyi', 'Chief Scientific Officer', 'Research in chemistry and microbiology'],
+  ['Roman Sobol', 'Co-founder', 'Agricultural operations and field trials'],
+  ['Natalia Shcherbyna', 'COO', 'Operations and compliance'],
+];
+
+const companyMilestones = [
+  ['Set up in the Netherlands', 'Form the company and formalise intellectual property arrangements.'],
+  ['Validate with partner labs', 'Check whether results can be repeated and assess product stability.'],
+  ['Work with growers', 'Use the lab results to plan greenhouse and field trials.'],
+  ['Prepare for market', 'Evaluate quality controls, contract manufacturing and licensing after validation.'],
+];
+
+export const company = shell({
+  title: 'Company | LUMIBION Art Biotechnologies',
+  description: 'Meet LUMIBION’s founding team and see its plans for agricultural biotechnology research in the Netherlands.',
+  root: '../',
+  active: 'company',
+  body: `
+    <div class="wrap">
+      <section class="research-header editorial-header company-header section" aria-labelledby="company-title">
+        <div>
+          <h1 id="company-title">About LUMIBION</h1>
+          <p>We’re establishing LUMIBION Art Biotechnologies in the Netherlands to develop and test biological products for agriculture. We plan to start with partner labs and growers in the Netherlands before exploring other EU markets.</p>
+          ${button('#company-team', 'Meet the founders', 'link', 'arrowDown')}
+        </div>
+        <figure><img src="../assets/illustrations/company-greenhouse.webp" alt="Illustrative view of crop rows in a research greenhouse" width="1400" height="933" fetchpriority="high"></figure>
+      </section>
+      <section class="programme" aria-labelledby="company-work-title">
+        <h2 id="company-work-title">What we work on</h2>
+        <div class="study-grid company-tracks">
+          ${companyTracks.map(([symbol, title, copy]) => `<article class="study-card"><span class="partner-icon">${icon(symbol)}</span><h3>${title}</h3><p>${copy}</p></article>`).join('')}
+        </div>
+      </section>
+      <section class="programme" id="company-team" aria-labelledby="company-team-title">
+        <h2 id="company-team-title">Founding team</h2>
+        <ul class="company-team">
+          ${foundingTeam.map(([name, role, focus]) => `<li><h3>${name}</h3><p class="company-role">${role}</p><p>${focus}</p></li>`).join('')}
+        </ul>
+      </section>
+      <section class="programme company-milestones" aria-labelledby="company-milestones-title">
+        <h2 id="company-milestones-title">Development plan</h2>
+        <ol>
+          ${companyMilestones.map(([title, copy]) => `<li><h3>${title}</h3><p>${copy}</p></li>`).join('')}
+        </ol>
+      </section>
+      <section class="research-band" aria-labelledby="company-contact-title">
+        <h2 id="company-contact-title">Partner with LUMIBION</h2>
+        ${button('../partnership/', 'Contact the team', 'outline', 'envelope')}
+      </section>
+    </div>`
 });

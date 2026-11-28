@@ -24,6 +24,7 @@ button, input, select, textarea { font: inherit }
 button, summary { cursor: pointer }
 img { display: block; max-width: 100%; height: auto }
 svg { width: 18px; height: 18px; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
+.site-pictogram { display: block; flex: none; width: 18px; height: 18px; background-color: currentColor; mask-repeat: no-repeat; mask-position: center; mask-size: contain }
 figure, p, h1, h2, h3 { margin: 0 }
 h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .wrap { width: min(calc(100% - 2 * var(--side)), 1340px); margin-inline: auto }
@@ -34,7 +35,7 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
   position: sticky;
   top: var(--header-top);
   z-index: 10;
-  width: min(calc(100% - 28px),735px);
+  width: min(calc(100% - 28px),820px);
   margin-inline: auto;
   border-radius: 999px;
   background: var(--paper);
@@ -79,6 +80,7 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .programme h2, .research-band h2 { font-size: clamp(2.2rem,4.55vw,4.1rem); margin-bottom: 23px }
 .study-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
 .study-card { padding: clamp(20px,3vw,36px); background: var(--panel); border: 1px solid var(--line); border-radius: 12px }
+#controlled-study { scroll-margin-top: calc(var(--header-clearance) + 10px) }
 .study-card .study-topic { display: flex; align-items: center; gap: 8px; color: var(--brass); font-size: .875rem; font-weight: 700 }
 .study-topic .site-icon { width: 20px; height: 20px }
 .study-card h3 { font-size: clamp(1.35rem,2.3vw,2rem); margin: 13px 0 10px }
@@ -146,7 +148,7 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .site-nav { gap: clamp(10px,1.2vw,18px); font-size: .825rem }
 .site-nav .site-icon { width: 15px; height: 15px }
 .header-contact { gap: 12px; border-radius: 4px; border-color: #8e9d8f; padding-inline: 13px }
-.header-contact svg { width: 16px; height: 16px }
+.header-contact .site-icon { width: 16px; height: 16px }
 .header-contact:hover { background: #e6ebdf }
 .footer { background: var(--paper); border-color: var(--line) }
 .button, .study-card, .research-band, .enquiry-form { border-radius: 5px }
@@ -182,6 +184,25 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .contact-illustration img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .footer { background: #e2e3cc }
 .section-label { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+
+.company-header { grid-template-columns: minmax(0,1fr) minmax(0,1.12fr) }
+.company-header h1 { max-width: 12ch; text-wrap: initial }
+.company-header figure { min-height: 0; aspect-ratio: 1.48 }
+.company-header figure img { object-position: 50% 58% }
+.company-tracks .study-card { background: #e8eace }
+.company-tracks .study-card h3 { text-wrap: balance }
+.company-team { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.company-team li { padding: 19px 16px 19px 0; border-bottom: 1px solid var(--line) }
+.company-team h3,.company-milestones h3 { font-size: clamp(1.1rem,1.6vw,1.45rem); letter-spacing: -.028em; margin-bottom: 5px }
+.company-team p,.company-milestones p { color: var(--muted); max-width: 33ch }
+.company-team .company-role { font-weight: 680; color: var(--ink) }
+.company-milestones ol { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,3vw,36px); padding: 0; margin: 0; list-style: none; counter-reset: milestone }
+.company-milestones li { counter-increment: milestone; border-top: 1px solid var(--line); padding-top: 13px }
+.company-milestones li::before { content: counter(milestone, decimal-leading-zero); display: block; color: var(--brass); font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 7px }
+@media (max-width: 760px) {
+  .company-header { grid-template-columns: minmax(0,1fr) }
+  .company-team,.company-milestones ol { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
 
 
 @media (prefers-reduced-motion: no-preference) {

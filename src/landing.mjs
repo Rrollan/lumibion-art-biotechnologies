@@ -1,22 +1,22 @@
 import { icon } from './icons.mjs';
 const chapters = [
   {
-    id: 'lab', label: 'The lab', title: 'It starts in the soil',
+    id: 'lab', symbol: 'microscope', label: 'The lab', title: 'It starts in the soil',
     copy: 'Our first candidate is <i>Nostoc commune</i>, a soil-dwelling cyanobacterium.',
     link: ['./research/#preliminary-trials', 'Read the research notes'],
     image: 'research-lab.webp', width: 1080, height: 838,
   },
   {
-    id: 'trial', label: 'The study', title: 'Measure what changes',
+    id: 'trial', symbol: 'compare', label: 'The study', title: 'Measure what changes',
     copy: 'Compare nutrient uptake and early growth in control and experimental groups.',
-    link: ['./research/#programme', 'See the study plan'],
-    image: 'research-study.webp', width: 890, height: 1040,
+    link: ['./research/#controlled-study', 'See the study plan'],
+    image: 'research-sunflower.webp', width: 1040, height: 880,
   },
   {
-    id: 'field', label: 'The field', title: 'Take it into the field',
+    id: 'field', symbol: 'field', label: 'The field', title: 'Take it into the field',
     copy: 'A field pilot would test whether promising responses hold across plots.',
     link: ['#roadmap', 'See the field pilot'],
-    image: 'research-plots.webp', width: 1280, height: 960, film: true,
+    image: 'diverse-plots.webp', width: 1200, height: 800,
   },
 ];
 
@@ -27,7 +27,7 @@ const partners = [
 ];
 
 export function labArtwork(root = './', priority) {
-  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/lab-bench.webp" alt="Illustrative view of a laboratory bench with an optical microscope and a glass Petri dish" width="1200" height="800" ${priority === 'high' ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`;
+  return `<figure class="lab-artwork"><img src="${root}assets/illustrations/contact-lab.webp" alt="Illustrative view of glass sample vessels on a laboratory bench" width="1200" height="800" ${priority === 'high' ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`;
 }
 
 function partnerLinks() {
@@ -44,22 +44,21 @@ function researchJourney() {
     <div class="journey-runway" data-journey-runway>
       <div class="journey-stage" data-journey-stage>
         <nav class="journey-navigation" aria-label="Research journey">
-          <ol>${chapters.map(({id,label}) => `<li><a href="#chapter-${id}" data-journey-link><img src="./assets/illustrations/research-icon-${id}.webp" alt="" width="144" height="144" loading="lazy">${label}</a></li>`).join('')}</ol>
+          <ol>${chapters.map(({id,symbol,label}) => `<li><a href="#chapter-${id}" data-journey-link>${icon(symbol)}${label}</a></li>`).join('')}</ol>
           <div class="journey-rail" aria-hidden="true"></div>
         </nav>
         <div class="journey-window">
           <div class="journey-thread" aria-hidden="true"></div>
           <div class="journey-track">
-            ${chapters.map(({id,title,copy,link,image,width,height,film}) => `<article class="journey-chapter journey-${id}" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
+            ${chapters.map(({id,title,copy,link,image,width,height}) => `<article class="journey-chapter journey-${id}" id="chapter-${id}" data-journey-chapter aria-labelledby="chapter-title-${id}">
               <div class="journey-caption">
                 <h3 id="chapter-title-${id}">${title}</h3>
                 <p>${copy}</p>
                 <a class="inline-link" href="${link[0]}">${link[1]} ${icon('arrowRight')}</a>
               </div>
               <div class="journey-media" aria-hidden="true">
-                <div class="journey-figure"${film ? ' data-motion="plots" data-study-film' : ''}>
+                <div class="journey-figure">
                   <img src="./assets/illustrations/${image}" alt="" width="${width}" height="${height}" loading="lazy">
-                  ${film ? '<video muted playsinline loop preload="none" data-source="./assets/field/research-plots.mp4" data-small-source="./assets/field/research-plots-small.mp4"></video>' : ''}
                 </div>
               </div>
             </article>`).join('')}
@@ -91,8 +90,8 @@ export function landing() {
 
     <section class="plan-section" id="roadmap" aria-labelledby="plan-title">
       <figure class="field-panorama" data-motion="field" data-field-loop>
-        <img src="./assets/field/open-field-sunset-hd.webp" alt="Wheat stretching to the horizon at sunset" width="1600" height="900" loading="lazy">
-        <video muted playsinline loop preload="none" data-source="./assets/field/open-field-sunset-hd.mp4" data-small-source="./assets/field/open-field-sunset-hd-small.mp4" aria-hidden="true"></video>
+        <img src="./assets/field/greenhouse.webp" alt="Illustrative view inside a greenhouse with rows of young plants" width="1280" height="720" loading="lazy">
+        <video muted playsinline loop preload="none" data-source="./assets/field/greenhouse.mp4" data-small-source="./assets/field/greenhouse-small.mp4" aria-hidden="true"></video>
         <div class="field-caption wrap">
           <div><h2 id="plan-title">The field pilot</h2><p>We’re exploring a pilot in the Netherlands and looking for growers to help choose a site.</p></div>
         </div>
@@ -101,7 +100,10 @@ export function landing() {
 
     <section class="opportunity" id="investors" aria-labelledby="opportunity-title">
       <div class="wrap opportunity-inner" id="partner">
-        <h2 id="opportunity-title">Work with us</h2>
+        <div>
+          <h2 id="opportunity-title">Work with us</h2>
+          <a class="inline-link text-link" href="./company/">Meet LUMIBION ${icon('arrowRight')}</a>
+        </div>
         ${partnerLinks()}
       </div>
     </section>

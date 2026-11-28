@@ -4,14 +4,15 @@ import { createStyleString } from '@capsizecss/core';
 import instrumentSans from '@capsizecss/metrics/instrumentSans';
 import { generateFontFace, getMetricsForFamily, readMetrics } from 'fontaine';
 import Typograf from 'typograf';
-import { makeHome, research, tour, partnership } from './src/pages.mjs';
+import { makeHome, research, tour, partnership, company } from './src/pages.mjs';
+import { pictogramNames } from './src/icons.mjs';
 
 const out = new URL('./dist/', import.meta.url);
 const asset = (name) => new URL('assets/' + name, out);
 const publicFile = (name) => new URL('./public/' + name, import.meta.url);
 const dependency = (name) => new URL('./node_modules/' + name, import.meta.url);
 const typography = new Typograf({ locale: ['en-US'] });
-const versionedSources = ['build.mjs', 'package-lock.json', 'src/site.css', 'src/landing.css', 'src/site.js', 'src/motion.js'];
+const versionedSources = ['build.mjs', 'package-lock.json', 'src/icons.mjs', 'src/site.css', 'src/landing.css', 'src/site.js', 'src/motion.js'];
 const versionHash = createHash('sha256');
 for (const contents of await Promise.all(versionedSources.map((name) => readFile(new URL(name, import.meta.url))))) {
   versionHash.update(contents);
@@ -31,13 +32,24 @@ const typeCss = ['normal', 'italic'].map((style) => {
 const displayCss = '@font-face{font-family:"Barlow Condensed";src:url("./barlow-condensed.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap}';
 
 const images = ['lumibion-emblem.webp', 'lumibion-helix.webp', 'lumibion-helix-favicon.png', 'lumibion-helix-favicon.ico'];
-const illustrationFiles = ['wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp', 'research-icon-lab.webp', 'research-icon-trial.webp', 'research-icon-field.webp', 'research-lab.webp', 'research-study.webp', 'research-plots.webp', 'research-cta.webp'];
-const fieldFiles = ['open-field-tractor-hd.webp', 'open-field-sunset-hd.webp', 'open-field-sunset-hd.mp4', 'open-field-sunset-hd-small.mp4', 'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4', 'wheat-seasons.webp', 'wheat-seasons-hd.mp4', 'wheat-seasons-hd-small.mp4', 'wheat-closeup-hd.mp4', 'wheat-closeup-hd-small.mp4', 'research-plots.mp4', 'research-plots-small.mp4'];
-const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership };
+const illustrationFiles = [
+  'wheat-ear.webp', 'wheat-ear-small.webp', 'kernels.webp', 'cereal-field.webp', 'lab-bench.webp', 'wheat-seedlings.webp',
+  'research-icon-lab.webp', 'research-icon-trial.webp', 'research-icon-field.webp', 'research-lab.webp', 'research-study.webp',
+  'research-plots.webp', 'research-cta.webp', 'research-sunflower.webp', 'diverse-plots.webp', 'company-greenhouse.webp', 'contact-lab.webp',
+];
+const fieldFiles = [
+  'open-field-tractor-hd.webp', 'open-field-sunset-hd.webp', 'open-field-sunset-hd.mp4', 'open-field-sunset-hd-small.mp4',
+  'aerial-wheat.webp', 'aerial-wheat.mp4', 'aerial-wheat-small.mp4', 'wheat-seasons.webp', 'wheat-seasons-hd.mp4',
+  'wheat-seasons-hd-small.mp4', 'wheat-closeup-hd.mp4', 'wheat-closeup-hd-small.mp4', 'research-plots.mp4',
+  'research-plots-small.mp4', 'greenhouse.webp', 'greenhouse.mp4', 'greenhouse-small.mp4',
+];
+const pages = { '': makeHome(), 'research/': research, 'tour/': tour, 'partnership/': partnership, 'company/': company };
+const iconCss = pictogramNames.map((name) => `.site-pictogram[data-icon="${name}"]{mask-image:url("./icons/${name}.webp")}`).join('\n');
 
 await mkdir(asset('botanical/'), { recursive: true });
 await mkdir(asset('illustrations/'), { recursive: true });
 await mkdir(asset('field/'), { recursive: true });
+await mkdir(asset('icons/'), { recursive: true });
 const slVariants = ['disclosure', 'send'];
 const slAssets = ['buttons.js', 'buttons.css', 'instrument-sans-variable.woff2', 'LICENSE', 'OFL.txt'];
 await Promise.all(slVariants.map((variant) => mkdir(asset(`sl-ui/${variant}/`), { recursive: true })));
@@ -47,6 +59,8 @@ await Promise.all([
     return copyFile(new URL(`./vendor/${file}`, import.meta.url), asset(file));
   })),
   ...images.map((name) => copyFile(publicFile('assets/' + name), asset(name))),
+  ...pictogramNames.map((name) => copyFile(publicFile(`assets/icons/${name}.webp`), asset(`icons/${name}.webp`))),
+  writeFile(asset('icons.css'), iconCss + '\n'),
   ...illustrationFiles.map((name) => copyFile(publicFile('assets/illustrations/' + name), asset('illustrations/' + name))),
   ...fieldFiles.map((name) => copyFile(publicFile('assets/field/' + name), asset('field/' + name))),
   copyFile(publicFile('assets/botanical/microbial.webp'), asset('botanical/microbial.webp')),
