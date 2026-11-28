@@ -21,7 +21,7 @@ function shell({ title, description, root = './', active, body, home = false }) 
   const index = home ? '' : root;
   const canonical = 'https://lumibion.com/' + (active ? active + '/' : '');
   const navigation = [
-    [home ? '#research' : root + 'research/', 'Research', 'microscope', active === 'research'],
+    [root + 'research/', 'Research', 'microscope', active === 'research'],
     [index + '#roadmap', 'Pilot plan', 'field'],
     [index + '#investors', 'Investors', 'investment'],
     [root + 'tour/', 'Field guide', 'guide', active === 'tour'],
