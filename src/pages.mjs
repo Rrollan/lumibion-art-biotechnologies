@@ -270,11 +270,37 @@ const companyTracks = [
   ['environment', 'Environmental biotechnology', 'Explore longer-term uses in resource recovery and remediation.'],
 ];
 
-const foundingTeam = [
-  ['Valerii Artemii', 'CEO', 'Strategy, financing and partnerships'],
-  ['Yurii Yakubovskyi', 'Chief Scientific Officer', 'Research in chemistry and microbiology'],
-  ['Roman Sobol', 'Co-founder', 'Agricultural operations and field trials'],
-  ['Natalia Shcherbyna', 'COO', 'Operations and compliance'],
+export const companyTeam = [
+  {
+    name: 'Valerii Artemii',
+    role: 'CEO',
+    portrait: 'valerii-artemii.webp',
+    bio: 'A veterinary academy graduate, Valerii founded three businesses operating across Italy, Moldova, the Netherlands and Czechia. He won international tenders for projects involving 130 farms in Moldova and construction at Milan Malpensa Airport.',
+  },
+  {
+    name: 'Yurii Yakubovskyi',
+    role: 'Head of Research &amp; Development (R&amp;D)',
+    portrait: 'yurii-yakubovskyi.webp',
+    bio: 'A biochemist and biotechnologist, Yurii has led research on microbial biofertilisers and plant biostimulants. He holds a master’s degree in biology.',
+  },
+  {
+    name: 'Roman Sobol',
+    role: 'Co-founder · Agronomy',
+    portrait: 'roman-sobol.webp',
+    bio: 'Roman has 25 years of experience as an agronomist and grew strawberries and flowers on his own farm. His businesses include Organic Synthesis, which produces microbial products for agriculture.',
+  },
+  {
+    name: 'Natalia Shcherbyna',
+    role: 'COO',
+    portrait: 'natalia-shcherbyna.webp',
+    bio: 'Natalia focuses on strategic development and international and institutional relations. She advises on working with regulators and meeting compliance requirements.',
+  },
+  {
+    name: 'Kristina Demianiuk',
+    role: 'Business Development',
+    portrait: 'kristina-demianiuk.webp',
+    bio: 'Kristina graduated from the State Agrarian and Engineering University in Podilia and has experience running and developing businesses.',
+  },
 ];
 
 const companyMilestones = [
@@ -286,7 +312,7 @@ const companyMilestones = [
 
 export const company = shell({
   title: 'Company | LUMIBION Art Biotechnologies',
-  description: 'Meet LUMIBION’s founding team and see its plans for agricultural biotechnology research in the Netherlands.',
+  description: 'Meet the LUMIBION team and learn about its plans for agricultural biotechnology research in the Netherlands.',
   root: '../',
   active: 'company',
   body: `
@@ -297,7 +323,7 @@ export const company = shell({
           <h1 id="company-title">About LUMIBION</h1>
           <p>We’re establishing LUMIBION Art Biotechnologies in the Netherlands to develop and test biological products for agriculture.</p>
           <p>We plan to start with Dutch research labs and growers before exploring other EU markets.</p>
-          ${button('#company-team', 'Meet the founders', 'link', 'arrowDown')}
+          ${button('#company-team', 'Meet the team', 'link', 'arrowDown')}
         </div>
       </section>
       <section class="programme company-work" aria-labelledby="company-work-title">
@@ -310,9 +336,17 @@ export const company = shell({
         </div>
       </section>
       <section class="programme company-directory" id="company-team" aria-labelledby="company-team-title">
-        <h2 id="company-team-title">Founding team</h2>
-        <ul class="company-team">
-          ${foundingTeam.map(([name, role, focus]) => `<li><h3>${name}</h3><p class="company-role">${role}</p><p>${focus}</p></li>`).join('')}
+        <h2 id="company-team-title">Team</h2>
+        <ul class="company-team" role="list">
+          ${companyTeam.map(({ name, role, portrait, bio }) => `
+          <li>
+            <img class="company-portrait" src="../assets/team/${portrait}" alt="" width="560" height="700" loading="lazy" decoding="async">
+            <div class="company-profile">
+              <h3>${name}</h3>
+              <p class="company-role">${role}</p>
+              <p>${bio}</p>
+            </div>
+          </li>`).join('')}
         </ul>
       </section>
       <section class="programme company-milestones" id="company-plan" aria-labelledby="company-milestones-title">

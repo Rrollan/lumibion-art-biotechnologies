@@ -4,7 +4,7 @@ import { createStyleString } from '@capsizecss/core';
 import instrumentSans from '@capsizecss/metrics/instrumentSans';
 import { generateFontFace, getMetricsForFamily, readMetrics } from 'fontaine';
 import Typograf from 'typograf';
-import { makeHome, research, tour, partnership, company } from './src/pages.mjs';
+import { makeHome, research, tour, partnership, company, companyTeam } from './src/pages.mjs';
 import { pictogramNames } from './src/icons.mjs';
 
 const out = new URL('./dist/', import.meta.url);
@@ -53,6 +53,7 @@ await mkdir(asset('botanical/'), { recursive: true });
 await mkdir(asset('illustrations/'), { recursive: true });
 await mkdir(asset('field/'), { recursive: true });
 await mkdir(asset('icons/'), { recursive: true });
+await mkdir(asset('team/'), { recursive: true });
 const slVariants = ['disclosure', 'send'];
 const slAssets = ['buttons.js', 'buttons.css', 'instrument-sans-variable.woff2', 'LICENSE', 'OFL.txt'];
 await Promise.all(slVariants.map((variant) => mkdir(asset(`sl-ui/${variant}/`), { recursive: true })));
@@ -62,6 +63,7 @@ await Promise.all([
     return copyFile(new URL(`./vendor/${file}`, import.meta.url), asset(file));
   })),
   ...images.map((name) => copyFile(publicFile('assets/' + name), asset(name))),
+  ...companyTeam.map(({ portrait }) => copyFile(publicFile(`assets/team/${portrait}`), asset(`team/${portrait}`))),
   ...pictogramNames.map((name) => copyFile(publicFile(`assets/icons/${name}.webp`), asset(`icons/${name}.webp`))),
   writeFile(asset('icons.css'), iconCss + '\n'),
   ...illustrationFiles.map((name) => copyFile(publicFile('assets/illustrations/' + name), asset('illustrations/' + name))),

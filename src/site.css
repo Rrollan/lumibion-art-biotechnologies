@@ -165,16 +165,13 @@ h1, h2, h3 { font: 610 2rem/1.06 var(--body); letter-spacing: -.047em }
 .footer { background: #e2e3cc }
 .section-label { color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
 
-.company-team { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
-.company-team li { padding: 19px 16px 19px 0; border-bottom: 1px solid var(--line) }
-.company-team h3,.company-milestones h3 { font-size: clamp(1.1rem,1.6vw,1.45rem); letter-spacing: -.028em; margin-bottom: 5px }
-.company-team p,.company-milestones p { color: var(--muted); max-width: 33ch }
-.company-team .company-role { font-weight: 680; color: var(--ink) }
+.company-milestones h3 { font-size: clamp(1.1rem,1.6vw,1.45rem); letter-spacing: -.028em; margin-bottom: 5px }
+.company-milestones p { color: var(--muted); max-width: 33ch }
 .company-milestones ol { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(12px,3vw,36px); padding: 0; margin: 0; list-style: none; counter-reset: milestone }
 .company-milestones li { counter-increment: milestone; border-top: 1px solid var(--line); padding-top: 13px }
 .company-milestones li::before { content: counter(milestone, decimal-leading-zero); display: block; color: var(--brass); font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 7px }
 @media (max-width: 760px) {
-  .company-team,.company-milestones ol { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .company-milestones ol { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .footer-inner { justify-content: flex-start; gap: 4px 16px }
   .footer nav { order: 1; display: grid; grid-template-columns: repeat(4,auto); gap: 8px; width: 100%; justify-content: space-between; max-width: 400px; font-size: .8rem }
   .footer nav a { display: flex; align-items: center; min-height: 36px; padding-block: 7px; white-space: nowrap }
