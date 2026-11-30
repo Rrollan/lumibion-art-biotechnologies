@@ -12,6 +12,7 @@ const asset = (name) => new URL('assets/' + name, out);
 const publicFile = (name) => new URL('./public/' + name, import.meta.url);
 const dependency = (name) => new URL('./node_modules/' + name, import.meta.url);
 const typography = new Typograf({ locale: ['en-US'] });
+typography.addSafeTag(/\bR&amp;D\b/g);
 const versionedSources = ['build.mjs', 'package-lock.json', 'src/icons.mjs', 'src/site.css', 'src/landing.css', 'src/editorial.css', 'src/site.js', 'src/motion.js'];
 const versionHash = createHash('sha256');
 for (const contents of await Promise.all(versionedSources.map((name) => readFile(new URL(name, import.meta.url))))) {
